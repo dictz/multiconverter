@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html dir="ltr">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<title id="title_id"></title>
+<link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,@@idsx_favicon@@"/>
+<link rel="manifest" href="pwa.json"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0"/>
+<meta name="HandheldFriendly" content="True"/>
+<style>
+  * {
+    border-color: gray;
+    border-style: solid;
+    border-width: 0;
+    outline: none;
+    box-sizing: border-box;
+    overscroll-behavior-y: contain;
+  }
+  body, input, button, div, form, span, font, p {
+    font-family: 'sans';
+    font-size: 1.2rem;
+  }
+  body {
+    padding: 0 10px;
+    max-width: 950px;
+    margin: 0 auto;
+    box-shadow: 0 0 6px 3px gray;
+  }
+  form {
+    padding: 0;
+    margin: 0;
+    display: inline;
+  }
+  hr {
+    border-bottom-width: 1px;
+  }
+  .ahrb {
+    border-bottom-width: 5px;
+  }
+  input[type="text"] {
+    margin: 0;
+    padding: 14px 5px;
+  }
+  .ex {
+    color: gray;
+  }
+  #findinp_id {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    border-top-width: 1px;
+    box-shadow: 0 0 6px 3px gray;
+  }
+  #findinp_id * {
+    width: 100%;
+  }
+  #dicart_id {
+    overscroll-behavior-y: none;
+    max-width: 950px;
+    padding: 20px 0 40px 0;
+  }
+  .klopt {
+    cursor: pointer;
+    margin: 5px 0;
+    padding: 5px 10px;
+    display: inline-block;
+  }
+  .klopt:hover {
+    background-color: rgba(120,120,120,0.2);
+  }
+  #butbox_id {
+    padding-top: 30px;
+    border-top-width: 1px;
+  }
+  #loadbut_id, button {
+    border-width: 1px;
+    margin: 30px 0;
+    padding: 12px;
+  }
+  #inpinf_id {
+    color: gray;
+  }
+  .fsart {
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-top-width: 5px;
+    margin: 0 0 10px 0;
+    border-radius: 7px;
+  }
+  .fsart legend {
+    border-width: 2px;
+    border-radius: 4px;
+    padding-left: 12px;
+    padding-right: 12px;
+    text-align: right;
+  }
+  .insstrout {
+    text-decoration: line-through red solid 2px;
+  }
+
+  @media (prefers-color-scheme:dark) {
+    body, input, div {
+      color: #d5d5d5;
+      background-color: #252525;
+    }
+    .p {
+      color: #3d3;
+    }
+    a:link, .klopt {
+      color: #bb2;
+    }
+    a:visited {
+      color: skyblue;
+    }
+    ::selection {
+      color: black;
+      background: yellow;
+    }
+  }
+
+  @media (prefers-color-scheme:light) {
+    body, input, div {
+      color: #000;
+      background-color: #f5f5f5;
+    }
+    .p {
+      color: green;
+    }
+    a:link, .klopt {
+      color: blue;
+    }
+    a:visited {
+      color: purple;
+    }
+    ::selection {
+      color: black;
+      background: lightskyblue;
+    }
+  }
+</style>
+
+<script type="text/javascript">
+'use strict';
+/* pako inflate 2.1.0 */ ///
+/*@@pako_inflate@@*/
+///
+</script>
+
+<script type="text/javascript">
+'use strict';
+function g(idelem){return document.getElementById(idelem);}
+function timecon(t){let timd = new Date(Date.now() - t);let timar = [[timd.getUTCHours(),'ч'], [timd.getUTCMinutes(),'мин'], [timd.getUTCSeconds(),'с'], [timd.getUTCMilliseconds(),'мс']];if(timar[0][0] != 0 || timar[1][0] != 0 || timar[2][0] != 0) {timar[3][0] = 0;} if(timar[0][0] != 0 || timar[1][0] > 9) {timar[2][0] = 0;} for(let i = 0; i < timar.length; i++) {if(timar[i][0] == 0) {timar[i] = '';} else {timar[i] = timar[i].join('');}} return timar.join(' ').trim();}
+function ulen(par){let len=0;for(let i of par){++len;}return len;}
+function toent(tx){return tx.replace(/./gus,function(match){return '&#'+match.codePointAt(0)+';';});}
+function b64d(str){return new Uint8Array(atob(str).split('').map(function(c){return c.charCodeAt(0);}));}
+function b64d_u(str){return decodeURIComponent(atob(str).split('').map(function(c){return '%'+('00'+c.charCodeAt(0).toString(16)).slice(-2);}).join(''));} 
+
+let tim1 = Date.now(), indxtime, dictitle, dicdescr, kdl, hlm_err = [];
+let filearr, dzof = 0, ssdz = 0, itb;
+const nabc = 3;
+const keydict = [];
+const aidxkey = {};
+
+window.onerror = function(message, url, line) {
+  hlm_err.push(line + ': ' + message);
+};
+
+window.addEventListener('unhandledrejection', function(event) {
+  hlm_err.push(event.reason);
+});
+
+function hlerrors() {
+  title_id.innerText = 'Errors';
+  if(hlm_err.length == 0) dicart_id.innerHTML = 'Empty';
+  else dicart_id.innerHTML = '<ul><li>' + hlm_err.join('</li><li>') + '</li></ul>';
+}
+
+function hchf() {
+  let uh = window.location.hash;
+  uh = decodeURIComponent(uh.slice(1));
+  if(uh == 'dictionary_about' || uh == '') {
+    dictionary_about();
+  } else if(uh == '@errors') {
+    hlerrors();
+  } else {
+    outart(uh);
+    title_id.innerText = dictitle + ': ' + uh;
+  }
+}
+
+function sethash(h) {
+  h = '#' + encodeURIComponent(h);
+  if(window.location.hash != h) window.location.hash = h;
+  else hchf();
+}
+
+window.addEventListener('hashchange', hchf);
+
+function dictionary_about() {
+  dicart_id.innerHTML = `${dicdescr}<hr><font class="p">${indxtime}</font> | <a href="#@errors">@errors</a>`;
+  title_id.innerText = dictitle;
+}
+
+function fset() {///
+  word_id.onfocus = function() {
+    if(this.value.length != 0) this.select();
+  };
+
+  word_id.onmousedown = function() {
+    let tx = window.getSelection().toString().trim();
+    if(tx != '') this.value = tx;
+  };
+
+  word_id.onmouseup = function() {
+    outkl(this.value);
+    ltscroll();
+  };
+
+  word_id.onkeydown = function() {
+    if(event.key == 'Enter') {
+      this.blur();
+      sethash(this.value);
+    }
+  };
+
+  word_id.oninput = function() {
+    if(this.value.length == 0) hchf();
+    else outkl(this.value);
+    ltscroll();
+  };
+
+  itb = 0;
+  window.name = 'db-viewer_' + dictitle;
+  dict_indexation();
+}///
+
+function ltscroll() {
+  setTimeout(window.scrollTo, 40, 0, 0);
+}
+
+function outpcnt(p, t) {
+  dicart_id.innerHTML = `<h3>${t}<br>${p}%</h3>`;
+  title_id.innerText = `${p}%`;
+}
+
+async function dict_indexation() {///
+let xs = 0, dv = keydict.length/20;
+for(let g = 0; g < keydict.length; g++) {
+  ++xs;
+  if(xs > dv) {
+    xs = 0;
+    outpcnt((80 + g*20/keydict.length).toFixed(0), '⌛');
+    await new Promise(function(r) {setTimeout(r,22)});
+  }
+
+  let tkey = '', dd = ulen(keydict[g][0]), nn = (dd >= nabc) ? nabc : dd;
+  for(let nkey of keydict[g][0]) {
+    tkey += nkey.toLowerCase();
+    if(tkey in aidxkey) ++aidxkey[tkey][1];
+    else aidxkey[tkey] = [g, g];
+    if(ulen(tkey) >= nn) break;
+  }
+}
+
+indxtime = timecon(tim1);
+sethash('dictionary_about');
+findinp_id.style.display = '';
+
+if('serviceWorker' in navigator) {
+  navigator.serviceWorker.register(new URL('serviceworker.js', window.location)).then(function(reg) {
+    navigator.serviceWorker.addEventListener('message', function(event) {
+      const { type } = event.data;
+      if(type === 'APP_INSTALLED') alert('Ready for offline use\nПриложение готово к работе офлайн');
+      if(type === 'APP_UPDATED') alert('A new version is available, refresh the page\nДоступна новая версия, обновите страницу');
+    });
+  });
+}
+}///
+
+function dz1_read(src, offset_f, offset_l) {///
+  let ahd = new Uint16Array(new Uint8Array(src.subarray(18, 22)).buffer);
+  let brsz = ahd[0], doff = ahd[1] * 2 + 22;
+  let gea = new Uint16Array(new Uint8Array(src.subarray(22, doff)).buffer);
+  let ao_f = Math.trunc(offset_f/brsz), ao_l = Math.trunc(offset_l/brsz);
+  let dz_off_f = doff, dz_off_l = doff;
+  for(let n = 0; n < ao_l + 1; n++) {
+    if(n < ao_f) dz_off_f += gea[n];
+    if(n <= ao_l) dz_off_l += gea[n];
+  }
+  let chunk = pako.inflate(new Uint8Array([...src.subarray(dz_off_f, dz_off_l), 0x03, 0x00]), {raw:true});
+  return chunk.subarray(offset_f - ao_f * brsz, offset_l - ao_f * brsz);
+}///
+
+function outart(fword0) {///
+  let fword = fword0.toLowerCase().trim();
+  if(fword.length == 0) return;
+  let fwor = fword.replace(eval(`/^(.{1,${nabc}}).*$/us`), '$1');
+  let tkd = [];
+  if(fwor in aidxkey) {
+    for(let g = aidxkey[fwor][0]; g <= aidxkey[fwor][1]; g++) {
+      if(keydict[g][0].toLowerCase() == fword) tkd.push(keydict[g].slice());
+      else if(tkd.length > 0) break;
+    }
+  }
+
+  if(tkd.length == 0) dicart_id.innerHTML = `<span class="insstrout">&nbsp;${fword0}&nbsp;</span>`;
+  else {
+    let tdar = [];
+    for(let i = 0; i < tkd.length; i++) {
+      let article = new TextDecoder('UTF-8').decode(dz1_read(filearr, tkd[i][1], tkd[i][2]));
+      tdar.push(txta(article));
+    }
+    dicart_id.innerHTML = tdar.join('<hr class="ahrb" />');
+  }
+}///
+
+function outkl(fword0, n = 222) {///
+  let fword = fword0.toLowerCase().trim();
+  if(fword.length == 0) return;
+  let fwor = fword.replace(eval(`/^(.{1,${nabc}}).*$/us`), '$1');
+
+  function notext() {
+    dicart_id.innerHTML = `<span class="insstrout">&nbsp;${fword0}&nbsp;</span>`;
+  }
+
+  for(;;) {
+    if(fwor in aidxkey) break;
+    if(ulen(fwor) > 1) fwor = fwor.replace(/^(.+).$/us, '$1');
+    else {
+      notext();
+      return;
+    }
+  }
+
+  let g, okl = '', lcw, bw = '';
+  for(g = aidxkey[fwor][0]; g <= aidxkey[fwor][1]; g++) {
+    if(keydict[g][0].toLowerCase().startsWith(fword)) break;
+  }
+  for(let i = g + n; g < i && g <= aidxkey[fwor][1]; g++) {
+    lcw = keydict[g][0].toLowerCase();
+    if(lcw.startsWith(fword)) {
+      if(lcw != bw) {
+        okl += `<a class="klopt" onclick="sethash(keydict[${g}][0]);">${toent(keydict[g][0])}</a><br>`;
+        bw = lcw;
+      } else {
+        ++i;
+        continue;
+      }
+    } else break;
+  }
+
+  if(okl != '') dicart_id.innerHTML = okl;
+  else notext();
+}///
+
+function txta(txa) {///
+  let txar = txa.split(/\n[ ]+(?=[^ \r\n])/);
+  if(txar.length < 2) {
+    txa = '@err\n' + txa.replace(/\n/g, '\\n');
+  } else {
+    txa = txar[0].replace(/\n/g, '\\n') + '\n' + txar.slice(1).join('\n ').replace(/\n/g, '\\n');
+  }
+
+  txa = txa.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  txa = txa.replace(/(\[[\*]\]|\[\/[\*]\])/g, ' ');
+  txa = txa.replace(/\[m[01]?\](.*?)\[\/m\]/g, ' \\n $1 \\n ');
+  txa = txa.replace(/(\[b\][ ]*[IV]+[ ,])/g, '\\n$1');
+  txa = txa.replace(/(\[b\][ ]*[IV]+[ ]*\[\/b\])/g, '\\n$1');
+  while(/\\n[ ]*\\n/.test(txa)) {
+    txa = txa.replace(/\\n[ ]*\\n/g, '\\n');
+  }
+  txa = txa.replace(/[ ]{2,}/g, ' ');
+  txa = txa.replace(/[ ]*\\n[ ]*/g, '\\n');
+  txa = txa.replace(/(\\n| )*\n(\\n| )*/g, '\n');
+  txa = txa.replace(/(\\n| )*$/, '');
+  txa = txa.replace(/^(\\n| )*/, '');
+  txa = txa.replace(/([\(\[])[ ]+/g, '$1');
+  txa = txa.replace(/[ ]+([\)\]])/g, '$1');
+
+  txa = txa.replace(/\[m(\d)\](.*?)\[\/m\]/g, function(match, p1, p2) {
+    if(+p1 < 2) return ' \\n ' + p2 + ' \\n ';
+    return `<div style="padding-inline-start:${(+p1-1)*20}px;">${p2}</div>`;
+  });
+
+  txa = txa.replace(/\[([\/]?)(i|b|u|sub|sup)\]/g, '<$1$2>');
+  txa = txa.replace(/\[br\]/g, '<br>');
+  txa = txa.replace(/(\[c[^\[\]\\]*\]|\[p\])/g, '<font class="p">');
+  txa = txa.replace(/\[ex\]/g, '<font class="ex">• ');
+  txa = txa.replace(/\[\/(ex|p|c)\]/g, '</font>');
+
+  txa = txa.replace(/(?<=\[\/ref\])([\s\p{P}]*)(?=\[ref\])/gu, '<br>$1');
+  txa = txa.replace(/\[ref\]([^\[\]]+)\[\/ref\]/g, function(match, p1) {
+    return `<a href="#${encodeURIComponent(p1)}">${p1}</a>`;
+  });
+  txa = txa.replace(/\\([\[\]])/g, '$1');
+  txar = txa.replace(/\\n/g, '<br>').split('\n');
+  return txar.join('<hr>');
+}///
+</script>
+</head>
+
+<body onload="fset();">
+  <div id="findinp_id" style="display:none;"><form onsubmit="return false;"><input type="text" id="word_id" placeholder="....." autocomplete="off" /></form></div>
+  <div id="dicart_id"></div>
+@@hl_mode@@
+</body>
+</html>

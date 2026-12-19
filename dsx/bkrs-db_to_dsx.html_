@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<title>Преобразователь</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="HandheldFriendly" content="True"/>
+<meta name="description" content="Преобразователь словарных баз 大БКРС в DSX.HTML"/>
+<style>
+* {
+  border-color: gray;
+  border-width: 0;
+  border-style: solid;
+  white-space: nowrap;
+  user-select: none;
+  overscroll-behavior-y: contain;
+  box-sizing: border-box;
+}
+body {
+  padding: 15px 5px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+table {
+  border-collapse: collapse;
+  border-width: 1px;
+}
+table tbody tr:nth-child(1n+2) {
+  border-top-width: 1px;
+}
+table tbody td:nth-child(1n+2) {
+  border-left-width: 1px;
+}
+table tbody tr td {
+  padding: 0 10px;
+}
+hr {
+  border-top-width: 1px;
+}
+.hrb {
+  border-top-width: 3px;
+}
+select {
+  border-width: 1px;
+  padding: 5px;
+  border-radius: 5px;
+}
+fieldset {
+  border-width: 3px;
+  padding-top: 30px;
+  margin: 0;
+  border-radius: 5px;
+}
+legend {
+  border-left-width: 3px;
+  border-right-width: 3px;
+  padding: 0;
+  border-radius: 3px;
+}
+body, input, button, div, span, p, fieldset, legend, td, select, ul, li, a {
+  font-family: 'sans';
+  font-size: 1.2rem;
+}
+button {
+  padding: 10px 15px;
+  border-width: 1px;
+  border-radius: 5px;
+}
+ul li {
+  padding-bottom: 15px;
+}
+ul li a {
+  cursor: pointer;
+  text-decoration: underline;
+}
+#butbox_id {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top-width: 1px;
+}
+#bkrscore_id {
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+  margin: 15px 0;
+  padding: 15px 0;
+}
+#nextbut_id {
+  border-width: 1px;
+  margin: 25px 0;
+  padding: 10px 25px;
+}
+#inpinf_id {
+  color: gray;
+}
+
+@font-face {
+ font-family: 'tabler-icons';
+ src: url(data:font/truetype;charset=utf-8;base64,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) format('truetype');
+}
+input[type="radio"],
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: auto;
+  height: auto;
+  outline: none;
+  background-color: rgba(0,0,0,0.0);
+  border-width: 0;
+}
+input[type="radio"]::before {
+  font-family: 'tabler-icons';
+  content: '\e000';
+}
+input[type="radio"]:checked::before {
+  font-family: 'tabler-icons';
+  content: '\e002';
+}
+input[type="checkbox"]::before {
+  font-family: 'tabler-icons';
+  content: '\e001';
+}
+input[type="checkbox"]:checked::before {
+  font-family: 'tabler-icons';
+  content: '\e003';
+}
+input[type="radio"]::before,
+input[type="radio"]:disabled::before,
+input[type="checkbox"]::before,
+input[type="checkbox"]:disabled::before {
+  color: gray;
+}
+
+@media (prefers-color-scheme: dark) {
+  body, button, select, ul, li {
+    color: #d5d5d5;
+    background-color: #252525;
+  }
+  .p {
+    color: #3d3;
+  }
+  input[type="radio"]:checked::before,
+  input[type="checkbox"]:checked::before {
+    color: yellow;
+  }
+  input[type="radio"]:checked:disabled::before,
+  input[type="checkbox"]:checked:disabled::before {
+    color: gray;
+  }
+  a:link, ul li a {color: #bb2;}
+  a:visited {color: #bb2;}
+}
+
+@media (prefers-color-scheme: light) {
+  body, button, select, ul, li {
+    color: #000;
+    background-color: #f5f5f5;
+  }
+  .p {
+    color: green;
+  }
+  input[type="radio"]:checked::before,
+  input[type="checkbox"]:checked::before {
+    color: #55f;
+  }
+  input[type="radio"]:checked:disabled::before,
+  input[type="checkbox"]:checked:disabled::before {
+    color: gray;
+  }
+  a:link, ul li a {color: blue;}
+  a:visited {color: blue;}
+}
+</style>
+
+<script type="text/javascript">
+/* pako inflate 2.1.0 */ ///
+/*@@pako@@*/
+///
+</script>
+
+<script type="text/javascript">
+'use strict';
+function g(idelem){return document.getElementById(idelem);}
+function savefile(filename, content, ftype = 'application/gzip') { const element = document.createElement('a'); element.style.display = 'none'; const blob = new Blob(content, {'type': ftype}); const fileUrl = URL.createObjectURL(blob); element.setAttribute('href', fileUrl); element.setAttribute('download', filename); document.body.appendChild(element); element.click(); document.body.removeChild(element);}
+function timecon(t){let timd = new Date(Date.now() - t);let timar = [[timd.getUTCHours(),'ч'], [timd.getUTCMinutes(),'мин'], [timd.getUTCSeconds(),'с'], [timd.getUTCMilliseconds(),'мс']];if(timar[0][0] != 0 || timar[1][0] != 0 || timar[2][0] != 0) {timar[3][0] = 0;} if(timar[0][0] != 0 || timar[1][0] > 9) {timar[2][0] = 0;} for(let i = 0; i < timar.length; i++) {if(timar[i][0] == 0) {timar[i] = '';} else {timar[i] = timar[i].join('');}} return timar.join(' ').trim();}
+function b64d(str){return new Uint8Array(atob(str).split('').map(function(c){return c.charCodeAt(0);}));}
+function b64e(src){let str='';src.forEach(function(c){str+=String.fromCharCode(c);});return btoa(str);}
+function b64e_u(str){return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g,function toSolidBytes(math,p1){return String.fromCharCode('0x'+p1);}));} 
+function b64d_u(str){return decodeURIComponent(atob(str).split('').map(function(c){return '%'+('00'+c.charCodeAt(0).toString(16)).slice(-2);}).join(''));} 
+function keysort(a,b){let c = a.toLowerCase(), d = b.toLowerCase(); if(c == d) { if(a == b) return 0; return (a < b) ? -1 : 1; } return (c < d) ? -1 : 1;}
+
+let tim1, timds, inpcounter = 0, filearr = [], filesize = 0, dafpro = {}, options = {bkrscore:false};
+let htgzdeflator, dafnam = [], dictitle, dicdescr, dafver, bdp = {}, pqb = {};
+window.name = 'dictz';
+
+window.onerror = function(message, url, line) {
+  alert(line + ': ' + message);
+};
+
+window.addEventListener('unhandledrejection', function(event) {
+  alert(event.reason);
+});
+
+async function* read_chunks(file, chunk_size = 1024 * 1024, sub_chunk_size = 64 * 1024) {///
+  for(let offset = 0, offset_end = 0; offset < file.size; offset += chunk_size) {
+    offset_end += chunk_size;
+    if(offset_end > file.size) offset_end = file.size;
+    let chunk = new Uint8Array(await file.slice(offset, offset_end).arrayBuffer());
+
+    for(let beg = 0, end = 0; beg < chunk.length; beg += sub_chunk_size) {
+      end += sub_chunk_size;
+      if(end > chunk.length) end = chunk.length;
+      yield chunk.subarray(beg, end);
+      await new Promise(function(r) {setTimeout(r,0)});
+    }
+  }
+}///
+
+function ferr(er) {///
+  leg_id.innerText = 'Error';
+  dzbox_id.innerHTML = `<span>${er}</span><br><br><button onclick="window.open(window.location,window.name);">Продолжить</button>`;
+}///
+
+function description_gen() {///
+  dictitle = [];
+  dicdescr = [];
+
+  let ast = '<hr>Добавление, редактирование и новые версии словаря - <a target="_blank" href="https://bkrs.info">https://bkrs.info</a><br>Преобразовано с помощью <a target="_blank" href="https://gitflic.ru/user/dictz">https://gitflic.ru/user/dictz</a>';
+  if(dafnam.includes('dabkrs')) {
+    dictitle.push('大БКРС');
+    dicdescr.push('Большой Китайско-Русский Словарь');
+  }
+  if(dafnam.includes('dabruks')) {
+    dictitle.push('БРуКС');
+    dicdescr.push('Большой Русско-Китайский Словарь');
+  }
+  if(dafnam.includes('examples')) {
+    dictitle.push('Примеры');
+    dicdescr.push('Примеры 大БКРС');
+  }
+  dictitle = dictitle.join(', ') + ' - ' + dafver;
+  dicdescr = dicdescr.join(', ') + ` (${timds})${ast}`;
+}///
+
+function addinput() {///
+  let elem = document.createElement('input');
+  elem.id = `fileinput${inpcounter}_id`;
+  ++inpcounter;
+  elem.onchange = function(e) {
+    if(e.target.files.length == 0) return;
+    for(let n of e.target.files) if(!/^(dabkrs|dabruks|examples)_[\d]{6}$/.test(n.name)) {
+      ibox_id.innerHTML = `<font color="red">Недопустимый файл (${n.name})</font>`;
+      return;
+    }
+    for(let n = 0; n < e.target.files.length; n++) {
+      let dafnam0 = e.target.files[n].name.split('_')[0];
+      if(dafnam0 in bdp) {
+        ibox_id.innerHTML = `<font color="red">${dafnam0} уже выбран</font>`;
+        return;
+      }
+    }
+    for(let n = 0; n < e.target.files.length; n++) {
+      filearr.push(e.target.files[n]);
+      if(dafver === undefined) dafver = e.target.files[n].name.split('_')[1];
+      let dafnam0 = e.target.files[n].name.split('_')[0];
+      bdp[dafnam0] = {'id':filearr.length-1, 'c':0};
+      pqb[filearr.length-1] = {'dafnam':dafnam0, 'c':0};
+      if(dafnam0 == 'dabkrs') bkrscore_id.style.display = '';
+    }
+    ibox_id.innerHTML = '';
+    let oit = [];
+    for(let n = 0; n < filearr.length; n++) oit.push(filearr[n].name);
+    let mtt = '&nbsp;&nbsp;●&nbsp;';
+    outinf_id.innerHTML = mtt + oit.join('<br>' + mtt);
+    butbox_id.style.display = '';
+    this.style.display = 'none';
+    if(filearr.length < 3) {
+      addinput();
+      let oit = [], dbn = {'dabkrs':'','dabruks':'','examples':''};
+      for(let key in bdp) delete dbn[key];
+      for(let key in dbn) oit.push(key);
+      inpinf_id.innerText = oit.join('/') + '_' + dafver;
+    } else {
+      inpbox_id.style.display = 'none';
+      leg_id.innerHTML = '';
+      leg_id.style.display = 'none';
+    }
+  };
+  elem.type = 'file';
+  if(filearr.length < 2) elem.multiple = 'multiple';
+  inpbox_id.append(elem);
+}///
+
+function fset() {///
+  addinput();
+  nextbut_id.onclick = function() {
+    let ts = '', tstf = '';
+    for(let n = 0; n < filearr.length; n++) {
+      let dafnam0 = filearr[n].name.split('_')[0];
+      dafnam.push(dafnam0);
+      dafpro[dafnam0] = '';
+      filesize += filearr[n].size;
+      tstf += `<tr><td>${filearr[n].name}</td><td style="text-align:right;"><span id="file_${n}_id"></span></td></tr>`;
+    }
+    dafnam = dafnam.sort(keysort).join('_');
+    timds = dafver.replace(/(\d\d)(\d\d)(\d\d)/, '20$1-$2-$3');
+    if(filearr.length > 1) tstf += `<tr><td colspan="2" style="text-align:right;"><span class="p" id="entries_id"></span></td></tr>`;
+    leg_id.innerHTML = '<table><tbody>' + tstf + '</tbody></table>';
+    leg_id.style.display = '';
+    bkrs_convert();
+  };
+}///
+
+async function bkrs_convert() {///
+  tim1 = Date.now();
+  let cursz = 0, diccount = 0;
+  dzbox_id.innerHTML = '<div id="tbox_id">Идёт преобразование... <span id="prog_id">0.0%</span></div>';
+
+  description_gen();
+  htgzdeflator = new pako.Deflate({level:6, gzip:true, chunkSize:64*1024, raw:false});
+  let htta = pako.inflate(b64d(dsx_html),{raw:true,to:'string'}).replace(/@@var_dicver@@/g,dafver).replace(/@@var_dicid@@/g,dafnam).replace(/@@var_dicprof@@/g,b64e_u(JSON.stringify(dafpro))).replace(/@@var_dictitle@@/g,dictitle).replace(/@@var_dicdescr@@/g,dicdescr).split(/<\!--dsx\/dict\/.+\.txt--\>/s);
+  htgzdeflator.push(htta[0], false);
+
+  let sco = 0;
+  function fgs(dafnam, ev) {
+    ++sco;
+    ev = b64e(pako.deflate(`${dafnam}.push(${ev});dbloadpf();`,{raw:true,level:6}));
+    htgzdeflator.push(`<\script type="text/javascript" id="hl${sco}_id">'use strict';
+eval(pako.inflate(b64_d('${ev}'),{raw:true,to:'string'}));
+hl${sco}_id.remove();<\/script>\n`, false);
+  }
+
+  for(let bid = 0; bid < filearr.length; bid++) {
+    let lsch = [], itsz = 0, mdecoder = new TextDecoder('UTF-8');
+    let arcc = 0, arcb = '', dafnam0 = filearr[bid].name.split('_')[0];
+
+    for await (const chunk of read_chunks(filearr[bid])) {
+      cursz += chunk.length;
+      itsz += chunk.length;
+
+      let li = 0, tr = [], txar = [];
+      new Uint8Array([...lsch, ...chunk]).forEach(function(n) {
+        tr.push(n);
+        if(n == 0x0a) ++li;
+        else if(n == 0x0d) '';
+        else li = 0;
+        if(li == 2) {
+          li = 0;
+          txar.push(mdecoder.decode(new Uint8Array(tr)));
+          tr = [];
+        }
+      });
+      if(itsz == filearr[bid].size && tr.length != 0) txar.push(mdecoder.decode(new Uint8Array(tr)));
+      else lsch = [...tr];
+
+      if(pqb[bid].c == 0) txar.shift();
+      for(let h = 0; h < txar.length; h++) {
+        let txr = txta(txar[h].trim(), dafnam0, diccount);
+        if(txr === undefined) continue;
+        ++bdp[dafnam0].c;
+        ++pqb[bid].c;
+        ++diccount;
+
+        if(arcc > 15000) {
+          fgs(dafnam0, arcb);
+          arcb = '';
+          arcc = 0;
+        }
+        arcb += txr;
+        ++arcc;
+      }
+      if(g(`file_${bid}_id`)) g(`file_${bid}_id`).innerText = pqb[bid].c;
+      if(g('entries_id')) entries_id.innerText = diccount;
+      prog_id.innerText = (cursz*100/filesize).toFixed(1) + ' %';
+    }
+    if(arcc > 0) fgs(dafnam0, arcb);
+  }
+
+  htgzdeflator.push(htta[1], true);
+  if(htgzdeflator.err) ferr(htgzdeflator.msg);
+  else tbox_id.innerHTML = `<ul>
+<li><a onclick="html_save('gz');">${dafnam}_${timds}.html.gz</a></li>
+<li><a onclick="html_save('js');">serviceworker.js</a></li>
+<li><a onclick="html_save('json');">pwa.json</a></li>
+</ul><br><br><hr>Преобразовано за <span class="p">${timecon(tim1)}</span>`;
+
+}///
+
+/*@@FILES@@*/
+
+function html_save(f = '') {///
+  if(f == 'gz') savefile(`${dafnam}_${timds}.html.gz`, [htgzdeflator.result]);
+  if(f == 'js') savefile('serviceworker.js', [b64d_u(serviceworker_js).replace(/@@var_dicver@@/g,dafver).replace(/@@dsx_dict_id@@/g,dafnam)], 'application/javascript');
+  if(f == 'json') savefile('pwa.json', [b64d_u(pwa_json).replace(/@@dsx_dict_id@@/g,dafnam)], 'application/json');
+}///
+
+function txta(txa, dafnam, wcnt) {///
+  if(txa == '') return;
+  txa = txa.replace(/\\/g, '\\\\').replace(/\r/g, '').replace(/\t/g, ' ');
+
+  let txar = txa.split(/\n[ ]+(?=[^ \r\n])/);
+  if(dafnam == 'dabkrs') {
+    if(txar.length < 3) {
+      txa = '@err' + wcnt + '\n_\n' + txa.replace(/\n/g, '\\n');
+    } else {
+      txa = txar[0].replace(/\n/g, '\\n') + '\n' + txar[1].replace(/\n/g, '\\n') + '\n' + txar.slice(2).join('\n ').replace(/\n/g, '\\n');
+    }
+  } else if(dafnam == 'dabruks' || dafnam == 'examples') {
+    if(txar.length < 2) {
+      txa = '@err' + wcnt + '\n' + txa.replace(/\n/g, '\\n');
+    } else {
+      txa = txar[0].replace(/\n/g, '\\n') + '\n' + txar.slice(1).join('\n ').replace(/\n/g, '\\n');
+    }
+  }
+
+  if(dafnam == 'dabkrs' && options.bkrscore) {
+    if(/\n[\s]*_[\s]*\n/.test(txa)) return;
+  }
+
+  txa = txa.replace(/'/g, '\\\'').replace(/\n/g, '\',\'');
+  txa = txa.replace(/</g, '＜').replace(/>/g, '＞');
+  txa = txa.replace(/(?<=\[\/ref\])([\s\p{P}]*)(?=\[ref\])/gu, '\\n$1');
+  txa = txa.replace(/(\[m[0-9]+\]|\[[cipu\*]\]|\[\/[cipu\*]\]|\[c [^\[\]\\]*\]|\[ref\]|\[\/ref\]|\[ex\]|\[\/ex\]|\[sub\]|\[\/sub\]|\[sup\]|\[\/sup\])/g, ' ');
+  txa = txa.replace(/\\([\[\]])/g, '$1');
+  txa = txa.replace(/\[\/m\]/g, ' \\n ');
+
+  txa = txa.replace(/\[b\]([ ]*[IV]+[ ,])/g, '\\n●$1');
+  txa = txa.replace(/\[b\]([ ]*[IV]+[ ]*)\[\/b\]/g, '\\n●$1\\n');
+  txa = txa.replace(/\[b\]([^\[\]\n\/]+)\[\/b\]/g, '[$1]');
+  txa = txa.replace(/\[\/b\]/g, ' \\n ');
+  while(/\\n[ ]*\\n/.test(txa)) {
+    txa = txa.replace(/\\n[ ]*\\n/g, '\\n');
+  }
+  txa = txa.replace(/[ ]{2,}/g, ' ');
+  txa = txa.replace(/[ ]*\\n[ ]*/g, '\\n');
+  txa = txa.replace(/(\\n| )*','(\\n| )*/g, '\',\'');
+  txa = txa.replace(/(\\n| )+$/, '');
+  txa = txa.replace(/^(\\n| )+/, '');
+  txa = txa.replace(/([\(\[])[ ]+/g, '$1');
+  txa = txa.replace(/[ ]+([\)\]])/g, '$1');
+
+  if(dafnam == 'examples') {
+    if(/(\\n\\n.*)(\\n)+/.test(txa)) {
+      txa = txa.replace(/\\n\\n/g, '\\n');
+    }
+  }
+  return `['${txa}'],`;
+}
+///
+</script>
+</head>
+<body onload="fset();">
+  <fieldset>
+    <legend id="leg_id">&nbsp;Выберите файл(ы):&nbsp;<br>&nbsp;<span id="inpinf_id">dabkrs/dabruks/examples_123456</span>&nbsp;</legend>
+    <div id="dzbox_id">
+      <div id="inpbox_id"></div>
+      <span id="ibox_id"></span>
+      <div id="butbox_id" style="display:none;">
+        <b>Выбрано:</b><br>
+        <span id="outinf_id"></span><br>
+        <div id="bkrscore_id" style="display:none;">
+          <label><input type="checkbox" onchange="options.bkrscore=this.checked;" /> Ядро 大БКРС (<a target="_blank" href="http://bkrs.info/p257">слова с чтением</a>)</label>
+        </div>
+        <button id="nextbut_id">Начать</button>
+      </div>
+    </div>
+  </fieldset>
+  <p style="text-align:center;margin-top:40px;"><a target="_blank" href="https://bkrs.info/p47#today">bkrs-db</a>_to_dsx.html | <a target="_blank" href="https://gitflic.ru/user/dictz">GitFlic</a> | <a target="_blank" href="https://bkrs.info/taolun/thread-335790.html">Форум</a></p>
+</body>
+</html>

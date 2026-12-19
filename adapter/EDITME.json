@@ -1,0 +1,43 @@
+Пример заполнения EDITME.json (обязательно соблюдение синтаксиса JSON).
+Неизменяемые имена полей: CDICT, DSLDICT, title, description, file, files.
+Выходные кодовые имена, такие как cedict/enru/ruen/enruen, должны быть уникальными и содержащими только латинские символы a-z.
+Объединены в один могут быть только DSL словари, для этого нужно перечислить имена в массиве "files" (пример в enruen -> files).
+
+<json>
+{
+  "CDICT": {
+
+    "cc-cedict+ecdict": {
+      "title": "CC-CEDICT +ECDICT",
+      "description": "<h3>Chinese-English (124790) and<br>English-Chinese (216102) dictionary</h3><hr>Source of the dictionary base: <a href=\"https://www.mdbg.net\" terget=\"_blank\">https://www.mdbg.net</a><br>Conversion date: 26.11.2026<br>Converted by <a href=\"https://gitflic.ru/user/dictz\" terget=\"_blank\">https://gitflic.ru/user/dictz</a>",
+      "file": "cedict_ts.u8"
+    }
+
+  },
+  "DSLDICT": {
+    "enru": {
+      "title": "EN-RU",
+      "description": "Англо-Русский словарь.",
+      "files": ["En-Ru-Apresyan.dsl"]
+    },
+
+    "ruen": {
+      "title": "RU-EN",
+      "description": "Русско-Английский словарь.",
+      "files": ["Ru-En-Smirnitsky.dsl"]
+    },
+
+    "enruen": {
+      "title": "EN-RU, RU-EN",
+      "description": "Англо-Русский словарь и<br>Русско-Английский словарь",
+      "files": ["En-Ru-Apresyan.dsl", "Ru-En-Smirnitsky.dsl"]
+    }
+
+  }
+}
+</json>
+
+Адаптируемые файлы должны располагаться в каталоге adapter/. Адаптированные файлы создаются в каталоге da/.
+Процесс адаптации запускается автоматически при присутствии адаптируемых и отсутствии адаптированных файлов;
+ страница мультиконвертера откроется с задержкой на время, необходимое для адаптации (до 30 секунд для каждых 100Мб DSL, до 20 секунд для CC-CEDICT).
+

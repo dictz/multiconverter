@@ -1,0 +1,31 @@
+#keyboardbox_id {
+ z-index: 87;
+ position: fixed;
+ inset-inline-start: 0;
+ white-space: nowrap;
+ user-select: none;
+ border-bottom-width: 1px;
+ width: 100%;
+ max-height: 80%;
+ overflow: auto;
+}
+
+#keyboardboxl_id {
+ padding: 12px 4px;
+}
+
+#keyboardbox_id button {
+ padding: 12px 16px;
+ margin: 3px;
+ border-width: 1px;
+ border-radius: 5px;
+}
+
+#keyboardbox_id input {
+ padding: 12px 4px;
+}
+
+#keyboardbox_id label {
+ margin: 4px;
+}
+

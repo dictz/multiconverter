@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html id="html_id" dir="ltr">
+<head>
+ <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+ <title id="title_id"></title>
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0"/>
+ <meta name="HandheldFriendly" content="True"/>
+ <meta name="theme-color" id="ChromeSBPColor_id"/>
+
+ <script src="dsx/js/pako_inflate.min.js" type="text/javascript"></script>
+ <script src="dsx/js/lang.js" type="text/javascript"></script>
+ <script src="dsx/js/istorage.js" type="text/javascript"></script>
+ <script type="text/javascript">
+   'use strict';
+   function b64_d(str){return new Uint8Array(atob(str).split('').map(function(c){return c.charCodeAt(0);}));}
+   let loadtime = Date.now();
+
+   // Обновление версии сбрасывает настройки в IndexedDB и кеш созданный serviceworker.js 
+   const dsx_vx = '9:@@var_dicver@@'; 
+   const dsx_dictitle = `@@var_dictitle@@`; 
+   const dsx_dicdescr = `@@var_dicdescr@@`; 
+   const dsx_dict_id = `@@var_dicid@@`;
+   dsx_langc = `@@var_langc@@`;
+   const cur_profile_dict = JSON.parse((function(str){return decodeURIComponent(atob(str).split('').map(function(c){return '%'+('00'+c.charCodeAt(0).toString(16)).slice(-2);}).join(''));})('@@var_dicprof@@')); 
+
+   const dabkrs = [];
+   const dabkrss = [];
+   const dabruks = [];
+   const examples = [];
+   const cdict = [];
+   const dsldict = [];
+
+   const enruc = [];
+   const ruenc = [];
+   const enruapresyan = [];
+   const ruensmirnitsky = [];
+   const daldic = [];
+   const efremova = [];
+   const ushakov = [];
+   const bible = [];
+   const chineseidioms = [];
+
+   xl_init();
+ </script>
+
+ <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,@@var_dicicon@@"/>
+ <link rel="manifest" href="pwa.json"/>
+
+ <link href="dsx/css/icons.css" rel="stylesheet" type="text/css"/>
+ <link href="dsx/css/dsx.css" rel="stylesheet" type="text/css"/>
+ <link href="dsx/css/ok.css" rel="stylesheet" type="text/css"/>
+ <link href="dsx/css/cscheme.css" rel="stylesheet" type="text/css"/>
+ <link href="dsx/css/setting.css" rel="stylesheet" type="text/css"/>
+ <link href="dsx/css/search.css" rel="stylesheet" type="text/css"/>
+ <link href="dsx/css/tts.css" rel="stylesheet" type="text/css"/>
+ <link href="dsx/css/dsxhistory.css" rel="stylesheet" type="text/css"/>
+ <link href="dsx/css/mark.css" rel="stylesheet" type="text/css"/>
+ <link href="dsx/css/keyboard.css" rel="stylesheet" type="text/css"/>
+ <link href="dsx/css/cmd.css" rel="stylesheet" type="text/css"/>
+
+ <script src="dsx/js/confusables_v15.js" type="text/javascript"></script>
+ <script src="dsx/js/unicode_blocks_v14.js" type="text/javascript"></script>
+ <script type="text/javascript">
+  'use strict';
+  // Флажки по умолчанию в карте поиска (второй параметр - дизъюнкция последующих, первый параметр в качестве ключа): 
+  // Обязателен выбор в каждом массиве 
+  const s_sin = [
+    [],
+    ['dabkrs',  true,  true,false,false],
+    ['dabkrss', true,  true,false,false],
+    ['dabruks', true,  true,false],
+    ['examples',true,  true,false],
+    ['cdict',   true,  true,false],
+    ['dsldict', true,  true,false],
+
+    ['enruc',         true,  true,false,false],
+    ['ruenc',         true,  true,false],
+    ['enruapresyan',  true,  true,false],
+    ['ruensmirnitsky',true,  true,false],
+    ['daldic',        true,  true,true],
+    ['efremova',      true,  true,false],
+    ['ushakov',       true,  true,false],
+    ['bible',         true,  false,true],
+    ['chineseidioms', true,  true,false,true,false,true],
+  ];
+  for(let i = 1; i < s_sin.length; ) {
+    if(s_sin[i][0] in cur_profile_dict) ++i;
+    else s_sin.splice(i, 1);
+  }
+  
+  // Обязателен выбор минимум в одном массиве, из тех которые используются в выбранном профиле 
+  let sin = s_sin.slice();
+
+  let eog = {};
+  const db_list = {
+   'dabkrs':{
+     name:'大БКРС',
+     full_name:'大БКРС',
+     short_name:'大БКРС',
+     columns:['Китайский','pinyin','Русский'],
+     edithead:function(t, n, eol, eog) {
+       if(n == 0) return '<th>' + t;
+       else if(n == 1) return '<hr>' + t + '</th>';
+       else return '<th>' + t + '</th>';
+     },
+     editfunc:function(t, n, sf, gn, st, baef, eol, eog) {
+       if(baef) {
+         if(n == 2) t = bradd(t, 60, 50, [' '], '<br>&nbsp;&nbsp;&nbsp;');
+         t = t.replace(/\n/gu, '<br>');
+         if(n == 0 || n == 2) t = '<td style="white-space:nowrap;">' + t;
+         else if(n == 1) return '<hr>' + t + '</td>';
+         if(n == 2) t = t + '</td>';
+       }
+       return t;
+     },
+   },
+   'dabkrss':{
+     name:'大БКРС',
+     full_name:'大БКРС',
+     short_name:'大БКРС',
+     columns:['Китайский','pinyin','Русский'],
+     edithead:function(t, n, eol, eog) {
+       if(n == 0) return '<th>' + t;
+       else if(n == 1) return '<hr>' + t + '</th>';
+       else return '<th>' + t + '</th>';
+     },
+     editfunc:function(t, n, sf, gn, st, baef, eol, eog) {
+       if(baef) {
+         if(n == 2) t = bradd(t, 60, 50, [' '], '<br>&nbsp;&nbsp;&nbsp;');
+         t = t.replace(/\n/gu, '<br>');
+         if(n == 0 || n == 2) t = '<td style="white-space:nowrap;">' + t;
+         else if(n == 1) return '<hr>' + t + '</td>';
+         if(n == 2) t = t + '</td>';
+       }
+       return t;
+     },
+   },
+   'dabruks':{
+     name:'БРуКС',
+     full_name:'БРуКС',
+     short_name:'БРуКС',
+     columns:['Русский','Китайский'],
+     edithead:function(t, n, eol, eog) {
+       return '<th>' + t + '</th>';
+     },
+     editfunc:function(t, n, sf, gn, st, baef, eol, eog) {
+       if(baef) {
+         if(n == 1) t = '<td style="white-space:nowrap;">' + bradd(t, 60, 40, ['，',' ',',',';','.','。'], '<br>&nbsp;&nbsp;&nbsp;') + '</td>';
+         else t = '<td>' + t + '</td>';
+         t = t.replace(/\n/gu, '<br>');
+       }
+       return t;
+     },
+   },
+   'examples':{
+     name:'Примеры 大БКРС',
+     full_name:'База примеров 大БКРС',
+     short_name:'Примеры 大БКРС',
+     columns:['Китайский','Русский'],
+     edithead:function(t, n, eol, eog) {
+       return '<th>' + t + '</th>';
+     },
+     editfunc:function(t, n, sf, gn, st, baef, eol, eog) {
+       if(baef) {
+         if(n == 0) t = '<td style="white-space:nowrap;">' + bradd(t, 15, 10, ['，','！','、','；','：','？','。',';',','], '<br>&nbsp;&nbsp;&nbsp;') + '</td>';
+         else if(n == 1) t = '<td style="white-space:nowrap;">' + bradd(t, 55, 50, ['，',' ',',',';','.','。'], '<br>&nbsp;&nbsp;&nbsp;') + '</td>';
+         t = t.replace(/\n/gu, '<br>');
+       }
+       return t;
+     },
+   },
+   'cdict':{
+     name:'CDict',
+     full_name:'CDict',
+     short_name:'CDict',
+     columns:['Word','Translation'],
+     edithead:function(t, n, eol, eog) {
+       return '<th></th>';
+     },
+     editfunc:function(t, n, sf, gn, st, baef, eol, eog) {
+       if(baef) {
+         t = '<td style="white-space:nowrap;">' + bradd(t, 60, 50, [' '], '<br>&nbsp;&nbsp;&nbsp;') + '</td>';
+         t = t.replace(/\n/gu, '<br>');
+       }
+       return t;
+     },
+   },
+   'dsldict':{
+     name:'Dict',
+     full_name:'Dict',
+     short_name:'Dict',
+     columns:['Word','Meaning / Translation'],
+     edithead:function(t, n, eol, eog) {
+       return '<th></th>';
+     },
+     editfunc:function(t, n, sf, gn, st, baef, eol, eog) {
+       if(baef) {
+         t = '<td style="white-space:nowrap;">' + bradd(t, 50, 40, ['，','！','、','；','：','？','。',';',',',' ','.'], '<br>&nbsp;&nbsp;&nbsp;') + '</td>';
+         t = t.replace(/\n/gu, '<br>');
+       }
+       return t;
+     },
+   },
+
+   'enruc':{
+     name:'Англ-Рус К',
+     full_name:'Англ-Рус К',
+     short_name:'Анг-РуК',
+     columns:['Английский','транскрипция','Русский'],
+     edithead:function(t, n, eol, eog) {
+       if(n == 0) return '<th>' + t;
+       else if(n == 1) return '<hr>' + t + '</th>';
+       else return '<th>' + t + '</th>';
+     },
+     editfunc:function(t, n, sf, gn, st, baef, eol, eog) {
+       if(baef) {
+         if(n == 2) t = bradd(t, 60, 50, [' '], '<br>&nbsp;&nbsp;&nbsp;');
+         t = t.replace(/\n/gu, '<br>');
+         if(n == 0 || n == 2) t = '<td style="white-space:nowrap;">' + t;
+         else if(n == 1) return '<hr>' + t + '</td>';
+         if(n == 2) t = t + '</td>';
+       }
+       return t;
+     },
+   },
+   'ruenc':{
+     name:'Рус-Англ К',
+     full_name:'Рус-Англ К',
+     short_name:'Ру-АнгК',
+     columns:['Русский','Английский'],
+     edithead:function(t, n, eol, eog) {
+       return '<th>' + t + '</th>';
+     },
+     editfunc:function(t, n, sf, gn, st, baef, eol, eog) {
+       if(baef) {
+         t = bradd(t, 60, 50, [' '], '<br>&nbsp;&nbsp;&nbsp;');
+         t = '<td style="white-space:nowrap;">' + t.replace(/\n/gu, '<br>') + '</td>';
+       }
+       return t;
+     },
+   },
+   'enruapresyan':{
+     name:'Англ-Рус Апресян',
+     full_name:'Англ-Рус Апресян',
+     short_name:'Анг-РуАпр',
+     columns:['Английский','Русский'],
+     edithead:function(t, n, eol, eog) {
+       return '<th>' + t + '</th>';
+     },
+     editfunc:function(t, n, sf, gn, st, baef, eol, eog) {
+       if(baef) {
+         t = bradd(t, 60, 50, [' '], '<br>&nbsp;&nbsp;&nbsp;');
+         t = '<td style="white-space:nowrap;">' + t.replace(/\n/gu, '<br>') + '</td>';
+       }
+       return t;
+     },
+   },
+   'ruensmirnitsky':{
+     name:'Рус-Англ Смирнитский',
+     full_name:'Рус-Англ Смирнитский',
+     short_name:'Ру-АнгСмир',
+     columns:['Русский','Английский'],
+     edithead:function(t, n, eol, eog) {
+       return '<th>' + t + '</th>';
+     },
+     editfunc:function(t, n, sf, gn, st, baef, eol, eog) {
+       if(baef) {
+         t = bradd(t, 60, 50, [' '], '<br>&nbsp;&nbsp;&nbsp;');
+         t = '<td style="white-space:nowrap;">' + t.replace(/\n/gu, '<br>') + '</td>';
+       }
+       return t;
+     },
+   },
+   'daldic':{
+     name:'Даль',
+     full_name:'Словарь Даля',
+     short_name:'Даль',
+     columns:['Слово','Описание'],
+     edithead:function(t, n, eol, eog) {
+       return '<th>' + t + '</th>';
+     },
+     editfunc:function(t, n, sf, gn, st, baef, eol, eog) {
+       if(baef) {
+         t = bradd(t, 60, 50, [' '], '<br>&nbsp;&nbsp;&nbsp;');
+         t = '<td style="white-space:nowrap;">' + t.replace(/\n/gu, '<br>') + '</td>';
+       }
+       return t;
+     },
+   },
+   'efremova':{
+     name:'Ефремова',
+     full_name:'Словарь Ефремовой',
+     short_name:'Ефремова',
+     columns:['Слово','Описание'],
+     edithead:function(t, n, eol, eog) {
+       return '<th>' + t + '</th>';
+     },
+     editfunc:function(t, n, sf, gn, st, baef, eol, eog) {
+       if(baef) {
+         t = bradd(t, 60, 50, [' '], '<br>&nbsp;&nbsp;&nbsp;');
+         t = '<td style="white-space:nowrap;">' + t.replace(/\n/gu, '<br>') + '</td>';
+       }
+       return t;
+     },
+   },
+   'ushakov':{
+     name:'Ушаков',
+     full_name:'Словарь Ушакова',
+     short_name:'Ушаков',
+     columns:['Слово','Описание'],
+     edithead:function(t, n, eol, eog) {
+       return '<th>' + t + '</th>';
+     },
+     editfunc:function(t, n, sf, gn, st, baef, eol, eog) {
+       if(baef) {
+         t = bradd(t, 60, 50, [' '], '<br>&nbsp;&nbsp;&nbsp;');
+         t = '<td style="white-space:nowrap;">' + t.replace(/\n/gu, '<br>') + '</td>';
+       }
+       return t;
+     },
+   },
+   'bible':{
+     name:'Библия',
+     full_name:'Библия',
+     short_name:'Библия',
+     columns:['Книга','Слова'],
+     edithead:function(t, n, eol, eog) {
+       return '<th>' + t + '</th>';
+     },
+     editfunc:function(t, n, sf, gn, st, baef, eol, eog) {
+       if(baef) {
+         let ts1 = '';
+         if(n == 0) {
+           let tt = [], ts2 = '';
+           try {
+             tt = eol.bb.split(':');
+             ts1 = bible_books[+tt[0] - 1][0];
+             ts2 = bible_books[+tt[0] - 1][1];
+             ts1 += ` (${ts2})\\u{3c}br\\u{3e}${tt[1]}:${tt[2]}`;
+           } catch(er) {}
+         }
+         t = bradd(t, 60, 50, [' '], '<br>&nbsp;&nbsp;&nbsp;');
+         t = t.replace(/\n/gu, '<br>');
+         if(n == 0) t = `<td style="white-space:nowrap;" ondblclick="ok.ok('${ts1}');">` + t + '</td>';
+         else if(n == 1) t = '<td style="white-space:nowrap;">' + t + '</td>';
+       } else eol.bb = t;
+       return t;
+     },
+   },
+   'chineseidioms':{
+     name:'Идиомы',
+     full_name:'Идиомы',
+     short_name:'Идиомы',
+     columns:['Идиома','пиньинь','Значение','Происхождение','Пример'],
+     edithead:function(t, n, eol, eog) {
+       if(n == 0) return '<th>' + t;
+       else if(n == 1) return '<hr>' + t + '</th>';
+       else return '<th>' + t + '</th>';
+     },
+     editfunc:function(t, n, sf, gn, st, baef, eol, eog) {
+       if(baef) {
+         if(n == 2 || n == 3 || n == 4) t = bradd(t, 20, 10, ['，','！','、','；','：','？'], '<br>&nbsp;&nbsp;&nbsp;');
+         t = t.replace(/\n/gu, '<br>');
+         if(n == 0 || n == 2 || n == 3 || n == 4) t = '<td style="white-space:nowrap;">' + t;
+         else if(n == 1) t = '<hr>' + t + '</td>';
+         if(n == 2 || n == 3 || n == 4)  t = t + '</td>';
+       }
+       return t;
+     },
+   },
+  };
+  (function() {
+    let tardbl = [];
+    for(let key in db_list) tardbl.push(key);
+    for(let key of tardbl) {
+      if(key in cur_profile_dict) db_list[key].use = true;
+      else delete db_list[key];
+    }
+  })();
+  let dblengsum = 0;
+
+  function page_title_gen() {
+    let str = [];
+    for(let key in db_list) if(db_list[key].use) str.push(db_list[key].short_name);
+    return str.join(', ');
+  };
+  const dict_title_str = page_title_gen();
+
+  const urlhash = {
+    dsx: ['#search',  dict_title_str],
+    exit:['#exit',    dict_title_str],
+    hist:['#history', xl('ht_sear_his')],
+    mark:['#mark',    xl('ht_marks')],
+    sett:['#setting', xl('ht_settings')],
+    cmd: ['#cmd',     xl('ht_presets')],
+  };
+  window.name = `HTML_v${dsx_vx}_${dsx_dict_id}`;
+
+  // Точки ввода текста в схемах поиска: "txt", экранирует символы регулярных выражений; "reg", не экранирует 
+  let cur_searchscheme = 0; // Схема по умолчанию (только с точкой ввода текста) 
+  // Первая схема должна использовать точку ввода текста 
+  let searchscheme_list = [
+   [xl('ssc_txt1'),"/[\\\\]?./gu","function(m) {\n return m + '\\\\p{Mn}*';\n}","/txt/gui","",""],
+   [xl('ssc_regex'),"","","/reg/gmusi","",""],
+   [xl('ssc_word1'),"/[\\\\]?./gu","function(m) {\n return m + '\\\\p{Mn}*';\n}","/^txt(?=($|[^\\p{L}\\p{Mn}]))/gmui","",""],
+   [xl('ssc_word2'),"/[\\\\]?./gu","function(m) {\n return m + '\\\\p{Mn}*';\n}","/(?<=^[^\\p{L}\\p{Mn}]*)txt(?=($|[^\\p{L}\\p{Mn}]))/gmui","",""],
+   [xl('ssc_word3'),"/[\\\\]?./gu","function(m) {\n return m + '\\\\p{Mn}*';\n}","/^txt/gmui","",""],
+   [xl('ssc_word4'),"/[\\\\]?./gu","function(m) {\n return m + '\\\\p{Mn}*';\n}","/(?<=(^|[^\\p{L}\\p{Mn}]))txt(?=($|[^\\p{L}\\p{Mn}]))/gmui","",""],
+   [xl('ssc_word5'),"/[\\\\]?./gu","function(m) {\n return m + '\\\\p{Mn}*';\n}","/(?<=(^|[^\\p{L}\\p{Mn}]))txt(?=\\p{L})/gmui","",""],
+   [xl('ssc_word6'),"/[\\\\]?./gu","function(m) {\n return m + '\\\\p{Mn}*';\n}","/(?<=[\\p{L}\\p{Mn}])txt(?=($|[^\\p{L}\\p{Mn}]))/gmui","",""],
+   [xl('ssc_word7'),"/[\\\\]?./gu","function(m) {\n return m + '\\\\p{Mn}*';\n}","/(?<=(^|[^\\p{L}\\p{Mn}]))[\\p{L}\\p{Mn}]+txt(?=($|[^\\p{L}\\p{Mn}]))/gmui","",""],
+   [xl('ssc_mixa1'),"","","/((\\p{sc=Cyrillic}(?=\\p{sc=Latin}))|(\\p{sc=Latin}(?=\\p{sc=Cyrillic}))|(?<=\\p{sc=Cyrillic})\\p{sc=Latin}|(?<=\\p{sc=Latin})\\p{sc=Cyrillic})/gu","",""],
+   [xl('ssc_stat1'),"/[\\\\]?(.)/gu","function(m) {\n return m + '\\\\p{Mn}*';\n}","/(?<=(^|[^\\p{L}\\p{Mn}]))[\\p{L}\\p{Mn}]+txt(?=($|[^\\p{L}\\p{Mn}]))/gmui","function(m) {\n m = String(m+'_').toLowerCase();\n if(m in uog) ++uog[m];\n else uog[m] = 1;\n return false;\n}","function(s) {\nif(s == 'before') {\n uog = {};\n cmd.statclear();\n} else if(s == 'after') {\n cmd.statinit();\n cmd.statdel(1);\n cmd.statsave(true);\n}\n}"],
+   [xl('ssc_stat2'),"","","/(?<=(^|[^\\p{L}\\p{Mn}]))[\\p{L}\\p{Mn}]+(?=($|[^\\p{L}\\p{Mn}]))/gmui","function(m) {\n m = String(m+'_').toLowerCase();\n if(m in uog) ++uog[m];\n else uog[m] = 1;\n return false;\n}","function(s) {\nif(s == 'before') {\n uog = {};\n cmd.statclear();\n} else if(s == 'after') {\n cmd.statinit();\n cmd.statdel(1);\n cmd.statsave(true);\n}\n}"],
+   [xl('ssc_stat3'),"","","/\\p{sc=Han}/gui","function(m) {\n m = String(m+'_').toLowerCase();\n if(m in uog) ++uog[m];\n else uog[m] = 1;\n return false;\n}","function(s) {\nif(s == 'before') {\n uog = {};\n cmd.statclear();\n} else if(s == 'after') {\n cmd.statinit();\n cmd.statsave(true);\n}\n}"],
+  ];
+
+  let cur_searchscheme_ex = 0; // Аналогично cur_searchscheme
+  const searchscheme_list_ex = [
+   [xl('ssc_txt2'),"/[\\\\]?(.)/gu","function(m, p) {\n let ar = getuc(p[0]);\n if(ar.length > 1) {\n   return '(' + ar.map(function(item){return item.replace(/[\\\\]?./gu, function(match){return match + '\\\\p{Mn}*';});}).join('|') + ')';\n } else return m + '\\\\p{Mn}*';\n}","/txt/gui","",""],
+   [xl('ssc_txt3'),"","","/txt/gui","",""],
+   [xl('ssc_txt4'),"/[\\\\]?./gu","function(m) {\n return m + '\\\\p{Mn}*';\n}","/txt/gui","",""],
+   [xl('ssc_txt5'),"/[\\\\]?(.)/gu","function(m, p) {\n let ar = getuc(p[0]);\n if(ar.length > 1) return '(' + ar.join('|') + ')';\n else return m;\n}","/txt/gui","",""],
+   [xl('ssc_regex'),"","","/reg/gmusi","",""],
+   [xl('ssc_word1'),"/[\\\\]?(.)/gu","function(m, p) {\n let ar = getuc(p[0]);\n if(ar.length > 1) {\n   return '(' + ar.map(function(item){return item.replace(/[\\\\]?./gu, function(match){return match + '\\\\p{Mn}*';});}).join('|') + ')';\n } else return m + '\\\\p{Mn}*';\n}","/^txt(?=($|[^\\p{L}\\p{Mn}]))/gmui","",""],
+   [xl('ssc_word2'),"/[\\\\]?(.)/gu","function(m, p) {\n let ar = getuc(p[0]);\n if(ar.length > 1) {\n   return '(' + ar.map(function(item){return item.replace(/[\\\\]?./gu, function(match){return match + '\\\\p{Mn}*';});}).join('|') + ')';\n } else return m + '\\\\p{Mn}*';\n}","/(?<=^[^\\p{L}\\p{Mn}]*)txt(?=($|[^\\p{L}\\p{Mn}]))/gmui","",""],
+   [xl('ssc_word3'),"/[\\\\]?(.)/gu","function(m, p) {\n let ar = getuc(p[0]);\n if(ar.length > 1) {\n return '(' + ar.map(function(item){return item.replace(/[\\\\]?./gu, function(match){return match + '\\\\p{Mn}*';});}).join('|') + ')';\n } else return m + '\\\\p{Mn}*';\n}","/^txt/gmui","",""],
+   [xl('ssc_word4'),"/[\\\\]?(.)/gu","function(m, p) {\n let ar = getuc(p[0]);\n if(ar.length > 1) {\n   return '(' + ar.map(function(item){return item.replace(/[\\\\]?./gu, function(match){return match + '\\\\p{Mn}*';});}).join('|') + ')';\n } else return m + '\\\\p{Mn}*';\n}","/(?<=(^|[^\\p{L}\\p{Mn}]))txt(?=($|[^\\p{L}\\p{Mn}]))/gmui","",""],
+   [xl('ssc_word5'),"/[\\\\]?(.)/gu","function(m, p) {\n let ar = getuc(p[0]);\n if(ar.length > 1) {\n   return '(' + ar.map(function(item){return item.replace(/[\\\\]?./gu, function(match){return match + '\\\\p{Mn}*';});}).join('|') + ')';\n } else return m + '\\\\p{Mn}*';\n}","/(?<=(^|[^\\p{L}\\p{Mn}]))txt(?=\\p{L})/gmui","",""],
+   [xl('ssc_word6'),"/[\\\\]?(.)/gu","function(m, p) {\n let ar = getuc(p[0]);\n if(ar.length > 1) {\n return '(' + ar.map(function(item){return item.replace(/[\\\\]?./gu, function(match){return match + '\\\\p{Mn}*';});}).join('|') + ')';\n } else return m + '\\\\p{Mn}*';\n}","/(?<=[\\p{L}\\p{Mn}])txt(?=($|[^\\p{L}\\p{Mn}]))/gmui","",""],
+   [xl('ssc_word7'),"/[\\\\]?(.)/gu","function(m, p) {\n let ar = getuc(p[0]);\n if(ar.length > 1) {\n   return '(' + ar.map(function(item){return item.replace(/[\\\\]?./gu, function(match){return match + '\\\\p{Mn}*';});}).join('|') + ')';\n } else return m + '\\\\p{Mn}*';\n}","/(?<=(^|[^\\p{L}\\p{Mn}]))[\\p{L}\\p{Mn}]+txt(?=($|[^\\p{L}\\p{Mn}]))/gmui","",""],
+   [xl('ssc_mixa1'),"","","/((\\p{sc=Cyrillic}(?=\\p{sc=Latin}))|(\\p{sc=Latin}(?=\\p{sc=Cyrillic}))|(?<=\\p{sc=Cyrillic})\\p{sc=Latin}|(?<=\\p{sc=Latin})\\p{sc=Cyrillic})/gu","",""],
+   [xl('ssc_mixa2'),"","","/(\\p{L})(?=(\\p{L}))/gu","function(m, p) {\n return urcmp(p[0], p[1]);\n}",""],
+   [xl('ssc_stat1'),"/[\\\\]?(.)/gu","function(m, p) {\n let ar = getuc(p[0]);\n if(ar.length > 1) {\n return '(' + ar.map(function(item){return item.replace(/[\\\\]?./gu, function(match){return match + '\\\\p{Mn}*';});}).join('|') + ')';\n } else return m + '\\\\p{Mn}*';\n}","/(?<=(^|[^\\p{L}\\p{Mn}]))[\\p{L}\\p{Mn}]+txt(?=($|[^\\p{L}\\p{Mn}]))/gmui","function(m) {\n m = String(m+'_').toLowerCase();\n if(m in uog) ++uog[m];\n else uog[m] = 1;\n return false;\n}","function(s) {\nif(s == 'before') {\n uog = {};\n cmd.statclear();\n} else if(s == 'after') {\n cmd.statinit();\n cmd.statdel(1);\n cmd.statsave(true);\n}\n}"],
+   [xl('ssc_stat2'),"","","/(?<=(^|[^\\p{L}\\p{Mn}]))[\\p{L}\\p{Mn}]+(?=($|[^\\p{L}\\p{Mn}]))/gmui","function(m) {\n m = String(m+'_').toLowerCase();\n if(m in uog) ++uog[m];\n else uog[m] = 1;\n return false;\n}","function(s) {\nif(s == 'before') {\n uog = {};\n cmd.statclear();\n} else if(s == 'after') {\n cmd.statinit();\n cmd.statdel(1);\n cmd.statsave(true);\n}\n}"],
+   [xl('ssc_stat3'),"","","/\\p{sc=Han}/gui","function(m) {\n m = String(m+'_').toLowerCase();\n if(m in uog) ++uog[m];\n else uog[m] = 1;\n return false;\n}","function(s) {\nif(s == 'before') {\n uog = {};\n cmd.statclear();\n} else if(s == 'after') {\n cmd.statinit();\n cmd.statsave(true);\n}\n}"],
+  ];
+
+  let usekbflag = 'false';
+  let cur_kblist = 1;
+  let kbchars = 'u{20} - \'\n\nab c d\nu{63,64} u{61} u{62}\nq w e r\n\nn{Example}\n1 2 3 4 5\n6 7 8 9 0\n\nn{Coptic keyboard}\nc{2c80+2_12,11}\nc{2c81+2_12,11}';
+ </script>
+
+ <script src="dsx/js/dsx.js" type="text/javascript"></script>
+ <script src="dsx/js/ok.js" type="text/javascript"></script>
+ <script src="dsx/js/cscheme.js" type="text/javascript"></script>
+ <script src="dsx/js/tts.js" type="text/javascript"></script>
+ <script src="dsx/js/setting.js" type="text/javascript"></script>
+ <script src="dsx/js/search.js" type="text/javascript"></script>
+ <script src="dsx/js/dsxhistory.js" type="text/javascript"></script>
+ <script src="dsx/js/mark.js" type="text/javascript"></script>
+ <script src="dsx/js/keyboard.js" type="text/javascript"></script>
+ <script src="dsx/js/symbols.js" type="text/javascript"></script>
+ <script src="dsx/js/cmd.js" type="text/javascript"></script>
+
+</head>
+
+<body id="body_id" onload="dsx.start();">
+ <div class="diaok atop" id="diaok_id" style="display:none;" onmousemove="if(event.clientX > diaokbox_id.offsetLeft && event.clientX < +diaokbox_id.offsetLeft + +diaokbox_id.offsetWidth && event.clientY > diaokbox_id.offsetTop && event.clientY < +diaokbox_id.offsetTop + +diaokbox_id.offsetHeight) ok.mpda = false; else ok.mpda = true;">
+   <div class="diaokbox" id="diaokbox_id"></div>
+ </div>
+ <div style="display:none;" id="keyboardbox_id"><div id="keyboardboxl_id"></div></div>
+
+ <div class="headpanel" id="headpanel_id">
+  <div class="headpanelbox">
+   <table id="p_resnavi_id" data-sl="0"><tbody><tr>
+    <td><button onclick="search.rback('back');" id="butrback_id" class="ico_arrow_l" disabled></button></td>
+    <td><button onclick="search.rback('next');" id="butrnext_id" class="ico_arrow_r" disabled></button></td>
+    <td><form onsubmit="return false;"><input type="text" onkeydown="if(event.key=='Enter'){this.blur();search.go(undefined,this.value);}" id="word_id" autocomplete="off"/></form></td>
+    <td><button onclick="search.go(undefined,word_id.value);" class="ico_sea"></button></td>
+    <td><button onclick="search.getwoid('-');" id="nmr1_id" class="ico_arrow_t" disabled></button></td>
+    <td><button onclick="search.getwoid('+');" id="nmr2_id" class="ico_arrow_b" disabled></button></td>
+    <td id="navimetr_id" data-las="" data-foc=""></td>
+    <td><button class="ico_tts" onclick="tts.actiontts('dsxttsdef',window.getSelection().toString()); window.getSelection().removeAllRanges();"></button></td>
+    <td><button onclick="sethash(urlhash.hist);" id="historybut_id" class="ico_his"></button></td>
+    <td><button onclick="sethash(urlhash.mark);" id="dicmarkbut_id" class="ico_mar"></button></td>
+    <td><button onclick="dsx.saveorprint();" id="printbut1_id" class="ico_save"></button></td>
+    <td><button onclick="sethash(urlhash.sett);" ondblclick="" class="ico_sett"></button></td>
+    <td><button onclick="cscheme.selcscheme();" id="cscheme_id" class=""></button></td>
+   </tr></tbody></table>
+
+   <table id="p_setting_id" data-sl="0" style="display:none;"><tbody><tr>
+    <td><button onclick="history.back();" class="ico_arrow_l"></button></td>
+    <td><button class="mlist" id="selsetlist_id" data-xval="" onclick="setting.selsetlistmenu();"></button></td>
+    <td><button onclick="sethash(urlhash.cmd);" class="ico_cmd"></button></td>
+   </tr></tbody></table>
+
+   <table id="p_history_id" data-sl="0" style="display:none;"><tbody><tr>
+    <td><button onclick="history.back();" class="ico_arrow_l"></button></td>
+    <td id="stathbox_id"></td>
+   </tr></tbody></table>
+
+   <table id="p_mark_id" data-sl="0" style="display:none;"><tbody><tr>
+    <td><button onclick="history.back();" class="ico_arrow_l"></button></td>
+    <td><form onsubmit="return false;"><input type="text" onkeydown="if(event.key=='Enter'){this.blur();search.go(undefined,this.value);}" id="word_m_id" autocomplete="off"/></form></td>
+    <td><button onclick="search.go(undefined,word_m_id.value);" class="ico_sea"></button></td>
+    <td id="statmbox_id"></td>
+    <td><button class="ico_tts" onclick="tts.actiontts('dsxttsdef',window.getSelection().toString()); window.getSelection().removeAllRanges();"></button></td>
+    <td><button onclick="dsx.saveorprint();" id="printbut2_id" class="ico_save"></button></td>
+   </tr></tbody></table>
+
+   <table id="p_cmd_id" data-sl="0" style="display:none;"><tbody><tr>
+    <td><button onclick="history.back();" class="ico_arrow_l"></button></td>
+    <td><button class="mlist" id="selcmdlist_id" onclick="cmd.selcmdlistmenu();"></button></td>
+    <td><form onsubmit="return false;"><input type="text" class="inputltr" onkeydown="if(event.key=='Enter'){this.blur();cmd.run();}" placeholder="help" id="cmd_id" autocomplete="off"/></form></td>
+   </tr></tbody></table>
+  </div>
+ </div>
+
+ <div id="lefttop_id" style="display:none;"><button class="ico_arrow_lt" onclick="dsx.dispscroll();"></button></div>
+
+ <div class="disp" id="scrollbox_id">
+   <div id="marginbox_id"></div>
+   <div class="displaybox" id="displaybox_res_id" data-js="search" data-pan="p_resnavi_id"></div>
+   <div class="displaybox" id="displaybox_set_id" data-js="setting" data-pan="p_setting_id" style="display:none;"></div>
+   <div class="displaybox" id="displaybox_his_id" data-js="dsxhistory" data-pan="p_history_id" style="display:none;"></div>
+   <div class="displaybox" id="displaybox_mar_id" data-js="mark" data-pan="p_mark_id" style="display:none;"></div>
+   <div class="displaybox" id="displaybox_cmd_id" data-js="cmd" data-pan="p_cmd_id" style="display:none;"></div>
+ </div>
+
+ <script type="text/javascript">
+   'use strict';
+   function locst_res() {
+     localStorage.setItem(dsx_dict_id, JSON.stringify({
+       'dsx_vx': dsx_vx,
+       'dblengsum': 0,
+       'curfsize': setting.curfsize,
+       'cschemesett': setting.cschemesett,
+     }));
+   }
+   function locst_get(item) {
+     return JSON.parse(localStorage.getItem(dsx_dict_id))[item];
+   }
+   function locst_set(item, dd) {
+     let ob = JSON.parse(localStorage.getItem(dsx_dict_id));
+     ob[item] = dd;
+     localStorage.setItem(dsx_dict_id, JSON.stringify(ob));
+   }
+   if(localStorage.getItem(dsx_dict_id) === null) {
+     locst_res();
+   } else {
+     if(locst_get('dsx_vx') !== dsx_vx) locst_res();
+   }
+
+   dblengsum = locst_get('dblengsum');
+   setting.curfsize = locst_get('curfsize');
+   setting.updfontsize2();
+   setting.cschemesett = locst_get('cschemesett');
+   cscheme.start();
+
+   title_id.innerText = xl('ht_title');
+ </script>
+
+ <script type="text/javascript">
+   'use strict';
+   diaok_id.onmousedown = function() {};
+   ok.ok(`<span id="dsxstartinfolist_id">${xl('ht_loading')}<span id="dbloadindicator_id">${xl('ht_minute')}</span></span>`, function() {
+     sethash(urlhash.dsx);
+   }, '');
+
+   function dbloadpf() {
+     if(dblengsum == 0) return;
+     let su = 0, indsto;
+     for(let key in db_list) if(db_list[key].use) eval('su = +su + ' + key + '.length;');
+     if(su > dblengsum) dblengsum = su;
+     indsto = +Math.trunc(perc(su, dblengsum));
+     if(indsto <= 0 || indsto >= 100) indsto = xl('ht_wait');
+     else indsto = ' ' + String(indsto) + '%';
+     if(g('dbloadindicator_id')) dbloadindicator_id.innerHTML = indsto;
+   }
+
+   window.onerror = function(message, url, line) {
+     hlm_err.push(line + ': ' + message);
+   };
+
+   window.addEventListener('unhandledrejection', function(event) {
+     hlm_err.push(event.reason);
+   });
+ </script>
+
+ <script src="dsx/dict/dabkrs.txt" type="text/javascript"></script>
+ <script src="dsx/dict/dabkrss.txt" type="text/javascript"></script>
+ <script src="dsx/dict/dabruks.txt" type="text/javascript"></script>
+ <script src="dsx/dict/examples.txt" type="text/javascript"></script>
+ <script src="dsx/dict/cdict.txt" type="text/javascript"></script>
+ <script src="dsx/dict/dsldict.txt" type="text/javascript"></script>
+ <script src="dsx/dict/enruc.txt" type="text/javascript"></script>
+ <script src="dsx/dict/ruenc.txt" type="text/javascript"></script>
+ <script src="dsx/dict/enruapresyan.txt" type="text/javascript"></script>
+ <script src="dsx/dict/ruensmirnitsky.txt" type="text/javascript"></script>
+ <script src="dsx/dict/daldic.txt" type="text/javascript"></script>
+ <script src="dsx/dict/efremova.txt" type="text/javascript"></script>
+ <script src="dsx/dict/ushakov.txt" type="text/javascript"></script>
+ <script src="dsx/dict/bible.txt" type="text/javascript"></script>
+ <script src="dsx/dict/bible_sat.js" type="text/javascript"></script>
+ <script src="dsx/dict/chineseidioms.txt" type="text/javascript"></script>
+
+</body>
+</html>

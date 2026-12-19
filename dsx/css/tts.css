@@ -1,0 +1,26 @@
+#sellng_id {
+ border-width: 1px;
+ padding: 6px;
+ margin-bottom: 6px;
+}
+
+.ttssetting {
+ text-align: center;
+}
+
+.ttssetting button {
+ padding: 15px;
+}
+
+.ttssetting span {
+ padding: 10px;
+ border-inline-start-width: 1px;
+ border-inline-end-width: 1px;
+}
+
+#ttstxtarea_id {
+ width: 100%;
+ height: 20vh;
+ border-width: 1px;
+}
+

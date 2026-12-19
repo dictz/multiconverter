@@ -1,0 +1,1013 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>DSL.html</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="HandheldFriendly" content="True"/>
+</head>
+
+<body bgcolor="#fdf7e8" link="#0000FF" vlink="#0000FF" alink="#0000FF"><font face="verdana,Verdana" size="3">
+<div align="center">
+<center>
+<p style="line-height: 150%; margin-top: 9px; margin-bottom: 9px">&nbsp;</p>
+<table style="BORDER-COLLAPSE: collapse" bordercolor="#111111" cellspacing="0" cellpadding="0" width="84%" border="0">
+  <tbody>
+  <tr>
+    <td width="92%">
+		
+<center>
+		
+		<span class="Apple-style-span" style="border-collapse: collapse; text-align: -webkit-center">
+		<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; ">
+
+<font face="Verdana" size="5" color="#CC0000">
+		<p class="MsoBodyTextIndent" style="text-align: center; line-height: 22px; margin-top: 7px; margin-right: 9px; margin-bottom: 7px; margin-left: 9px; ">
+
+Dictionary Specification Language</p>
+	
+
+		</font></span></span>
+<hr>
+<a target="_blank" href="https://lab314.brsu.by/ott/ott/ott/Translation/Lingvo/DSL/DSL.htm"><font color="blue">https://lab314.brsu.by/ott/ott/ott/Translation/Lingvo/DSL/DSL.htm</font></a>
+<br><br><br>
+<font face="Verdana" size="3">
+      </font><div align="center">
+		
+		
+		<div align="center">
+      		
+		<table border="1" width="100%" bgcolor="#FFFFFF" bordercolor="#3399FF" style="border-collapse: collapse" height="69" id="table5"><tbody><tr><td>
+
+		<p style="line-height: 24px; margin: 7px 9px" align="left">
+		<font face="Verdana" style="font-size: 11pt" color="#CC0000" size="3"><span style="text-align: auto; border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span">
+		<span style="border-collapse: separate; font-style: normal; font-variant: normal; font-weight: 700; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">Dictionary 
+		Specification Language</span></span></font><span style="border-collapse: separate; color: rgb(0, 0, 0); font-family: Times New Roman; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)"><span style="font-family: Times New Roman; text-align: auto; border-collapse: separate; color: rgb(0, 0, 0); font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span"><font color="#000080" face="Verdana" style="font-size: 11pt"> 
+		(</font></span></span><font face="verdana,Verdana" size="3"><span style="border-collapse: separate; color: rgb(0, 0, 0); font-family: Times New Roman; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)"><span style="font-family: Times New Roman; text-align: auto; border-collapse: separate; color: rgb(0, 0, 0); font-style: normal; font-variant: normal; font-weight: 700; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span"><font color="#CC0000" face="Verdana" style="font-size: 11pt">DSL</font></span></span></font><font color="#000080" face="Verdana" style="font-size: 11pt"><span style="font-family: Times New Roman; text-align: auto; border-collapse: separate; color: rgb(0, 0, 0); font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span"><span style="border-collapse: separate; color: rgb(0, 0, 0); font-family: Times New Roman; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">)
+		</span></span>
+		<span style="text-align: auto; border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span">
+		<span style="border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+		– язык </span>
+		</span></font>
+		<font color="#000080" face="Verdana" style="font-size: 11pt" size="3">
+		<span style="text-align: auto; border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span">
+		<span style="border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+		для разметки словарных статей Lingvo</span></span></font><font color="#000080" face="Verdana" style="font-size: 11pt"><span style="text-align: auto; border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span"><span style="border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">, разработанный компанией ABBYY. </span>
+		</span></font></p>
+		<p style="line-height: 24px; margin: 7px 9px" align="left">
+		<span style="font-family: Times New Roman; font-size: medium; text-align: auto; border-collapse: separate; color: rgb(0, 0, 0); font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+		<span style="border-collapse: separate; color: rgb(0, 0, 0); font-family: Times New Roman; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span">
+		<font color="#000080" face="Verdana">Основное назначение языка </font></span></span>
+		<font color="#CC0000" face="Verdana" size="3">
+		<span style="border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span">
+		<span style="text-align: auto; border-collapse: separate; font-style: normal; font-variant: normal; font-weight: 700; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+		DSL</span></span></font><font color="#000080" face="Verdana"><span style="border-collapse: separate; color: rgb(0, 0, 0); font-family: Times New Roman; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span"><span style="font-family: Times New Roman; font-size: medium; text-align: auto; border-collapse: separate; color: rgb(0, 0, 0); font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+		-</span></span><span style="border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span"><span style="text-align: auto; border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)"> 
+		описание того, как показывать словарную статью. </span>
+		</span> </font>
+
+<font face="verdana,Verdana" size="3">
+		<span style="font-family: Times New Roman; font-size: medium; text-align: auto; border-collapse: separate; color: rgb(0, 0, 0); font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+		<span style="border-collapse: separate; color: rgb(0, 0, 0); font-family: Times New Roman; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span">
+		<font color="#000080" face="Verdana">&nbsp;В языке </font></span></span>
+		<font color="#CC0000" face="Verdana">
+		<span style="border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span">
+		<span style="text-align: auto; border-collapse: separate; font-style: normal; font-variant: normal; font-weight: 700; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+		DSL</span></span></font><font color="#000080" face="Verdana"><span style="border-collapse: separate; color: rgb(0, 0, 0); font-family: Times New Roman; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span"><span style="font-family: Times New Roman; font-size: medium; text-align: auto; border-collapse: separate; color: rgb(0, 0, 0); font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+		</span></span>
+		<span style="border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span">
+		<span style="text-align: auto; border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+		есть понятия "курсив", "ссылка", "подстатья" и т.д.</span></span></font></font></p>
+		<p style="line-height: 24px; margin: 7px 9px" align="left">
+		<span style="font-family: Times New Roman; font-size: medium; text-align: auto; border-collapse: separate; color: rgb(0, 0, 0); font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+		<span style="border-collapse: separate; color: rgb(0, 0, 0); font-family: Times New Roman; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span">
+		<font color="#000080" face="Verdana">Язык </font></span></span>
+		<font color="#CC0000" face="Verdana" size="3">
+		<span style="border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span">
+		<span style="text-align: auto; border-collapse: separate; font-style: normal; font-variant: normal; font-weight: 700; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+		DSL</span></span></font><span style="font-family: Times New Roman; font-size: medium; text-align: auto; border-collapse: separate; color: rgb(0, 0, 0); font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)"><span style="border-collapse: separate; color: rgb(0, 0, 0); font-family: Times New Roman; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span"><font color="#000080" face="Verdana"> не определяет в точности 
+		структуру карточки или возможные типы информации. В языке </font></span></span>
+		<font color="#000080" face="Verdana">
+		<span style="border-collapse: separate; color: rgb(0, 0, 0); font-family: Times New Roman; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span">
+		<span style="font-family: Times New Roman; font-size: medium; text-align: auto; border-collapse: separate; color: rgb(0, 0, 0); font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+		&nbsp;</span></span><span style="border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)" class="Apple-style-span"><span style="text-align: auto; border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">нет 
+		понятия "синоним", "лексическое значение" или "синтаксическая модель".</span></span></font></p></td></tr></tbody></table>
+
+<font face="verdana,Verdana" size="3">
+
+<font face="verdana,Verdana" size="3">
+		<font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt">
+		</font>
+		<span class="Apple-style-span" style="color: rgb(123, 76, 20); ">
+
+		<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; color: rgb(0, 0, 0); font-family: 'Times New Roman'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium; ">
+		<font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt">
+
+		<p align="left" style="line-height: 150%; margin: 7px 9px">&nbsp;</p>
+
+		</font>
+
+		</span>
+		</span>
+		<font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt">
+		</font>
+
+		</font>
+		<span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; ">
+		<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; color: rgb(0, 0, 0); font-family: 'Times New Roman'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium; ">
+		<font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt; ">
+		<p class="MsoBodyTextIndent" style="text-align: center; line-height: 22px; margin-top: 7px; margin-right: 9px; margin-bottom: 7px; margin-left: 9px; ">
+
+&nbsp;</p>
+		<p class="MsoBodyTextIndent" style="text-align: center; line-height: 22px; margin-top: 7px; margin-right: 9px; margin-bottom: 7px; margin-left: 9px; ">
+
+&nbsp;</p>
+		<p class="MsoBodyTextIndent" style="text-align: center; line-height: 22px; margin-top: 7px; margin-right: 9px; margin-bottom: 7px; margin-left: 9px; ">
+
+&nbsp;</p>
+		</font>
+		</span>
+	
+
+		</span>
+		<span class="Apple-style-span" style="border-collapse: collapse; text-align: -webkit-center">
+		<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; ">
+
+<font face="Verdana" size="5" color="#CC0000">
+		<p class="MsoBodyTextIndent" style="text-align: center; line-height: 22px; margin-top: 7px; margin-right: 9px; margin-bottom: 7px; margin-left: 9px; ">
+
+<span lang="ru">Команды </span>DSL</p>
+	
+
+		</font></span></span>
+
+<font face="verdana,Verdana" size="3">
+		<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; color: rgb(0, 0, 0); font-family: 'Times New Roman'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium; ">
+		<span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; ">
+		<font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt; ">
+		<p class="MsoBodyTextIndent" style="text-align: center; line-height: 22px; margin-top: 7px; margin-right: 9px; margin-bottom: 7px; margin-left: 9px; ">
+		&nbsp;</p>
+		</font>
+		</span></span>
+		<span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; ">
+		<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; color: rgb(0, 0, 0); font-family: 'Times New Roman'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium; ">
+			</span></span><table border="1" width="100%" bgcolor="#FFFFFF" bordercolor="#3399FF" height="69" style="border-collapse: collapse; ">
+			<tbody><tr>
+				<td colspan="3">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">&nbsp;</p>
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<span>
+				<span style="border-collapse: collapse; font-family: Verdana; text-align: -webkit-center; font-size:11pt; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)">
+				<font color="#000080">Все команды имеют вид «</font></span><font color="#CC0000"><span style="border-collapse: collapse; font-family: Verdana; text-align: -webkit-center; font-size:11pt; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; background-color:rgba(0, 0, 0, 0)">[a]</span></font><font color="#000080"><span style="border-collapse: collapse; font-family: Verdana; text-align: -webkit-center; font-size:11pt; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; background-color:rgba(0, 0, 0, 0)">», 
+				где a - конкретная команда (один или несколько символов).</span></font></span></p>
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<span><font color="#000080">
+				<span style="border-collapse: collapse; font-family: Verdana; text-align: -webkit-center; font-size:11pt; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; background-color:rgba(0, 0, 0, 0)">
+				Соответствующая ей команда выключения - «</span></font><span style="border-collapse: collapse; font-family: Verdana; text-align: -webkit-center; font-size:11pt; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; background-color:rgba(0, 0, 0, 0)"><font color="#CC0000">[/a]</font></span><span style="border-collapse: collapse; font-family: Verdana; text-align: -webkit-center; font-size:11pt; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)"><font color="#000080">».</font></span></span></p>
+		<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; color: rgb(0, 0, 0); font-family: 'Times New Roman'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium; ">
+		<span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; ">
+				<p style="line-height: 24px; margin: 7px 9px" align="left">&nbsp;</p></span></span></td>
+			</tr>
+			
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">1</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#CC0000" size="3" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">
+				[b], [/b]</span></font></p></td>
+				<td width="74%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				полужирный 
+				текст</span></font></p></td>
+			</tr>
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">2</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#CC0000" size="3" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">
+				[i], [/i]</span></font></p></td>
+				<td width="74%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				курсивный 
+				текст</span></font></p></td>
+			</tr>
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">3</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#CC0000" size="3" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">
+				[u], [/u]</span></font></p></td>
+				<td width="74%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				подчеркнутый 
+				текст</span></font></p></td>
+			</tr>
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">4</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#CC0000" size="3" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">
+				[c ], [/c]</span></font></p></td>
+				<td width="74%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				цветной 
+				текст<span lang="ru">.</span></span></font></p></td>
+			</tr>
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">5</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#CC0000" size="3" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">
+				[*], [/*]</span></font></p></td>
+				<td width="74%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<span>
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; font-family: 'verdana, Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; ">
+				выделение 
+				текcта в качестве </span></font></span>
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; color: rgb(0, 0, 0); font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)"><font color="#000080">вторичного отображения</font></span></font></p></td>
+			</tr>
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">6</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#CC0000" size="3" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">
+				[mN]</span></font><font color="#CC0000" size="3" face="verdana,Verdana"><span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">,</span></font><font face="verdana,Verdana" size="3"><span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-size:11pt; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; background-color:rgba(0, 0, 0, 0)"><font color="#000080"><span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; color:rgb(0, 0, 0); font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; font-size:medium; background-color:rgba(0, 0, 0, 0)">
+				</span></font> </span>
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-size:11pt; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; background-color:rgba(0, 0, 0, 0)"> 
+				<font color="#CC0000">[/m]</font></span></font></p></td>
+				<td width="74%">
+
+<font face="verdana,Verdana" size="3">
+				</font><p align="left" style="line-height: 150%; margin: 7px 9px"><font face="verdana,Verdana" size="3">
+		<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; color:rgb(0, 0, 0); font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; font-size:medium; background-color:rgba(0, 0, 0, 0)">
+				<font color="#000080"><span>
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-size:11pt; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; background-color:rgba(0, 0, 0, 0)">устанавливается </span>
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-size:11pt; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; background-color:rgba(0, 0, 0, 0)">
+				сдвиг абзаца</span><span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-size:11pt; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; background-color:rgba(0, 0, 0, 0)"> 
+				относительно левого края карточки, N - произвольная цифра от 0 
+				до 9. Абзац после этой команды до эксплицитной команды отмены 
+				сдвига («[/m]») в текущей карточке будет сдвинут от левого края 
+				на число пробелов, кратное числу N в команде. </span>
+				<span style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; font-family: 'verdana, Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; ">
+		&nbsp;</span></span></font></span></font></p></td>
+			</tr>
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">7</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#CC0000" size="3" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">
+				[trn], [/trn]</span></font></p></td>
+				<td width="74%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				выделение 
+				зоны перевода</span></font></p></td>
+			</tr>
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">8</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#CC0000" size="3" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">
+				[ex], [/ex]</span></font></p></td>
+				<td width="74%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<span>
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; background-color:rgba(0, 0, 0, 0)">
+				выделение </span>
+				</font></span>
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0)"><font color="#000080">зоны примера</font></span></font></p></td>
+			</tr>
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">9</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#CC0000" size="3" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">
+				[com], [/com]</span></font></p></td>
+				<td width="74%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<span>
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; font-family: 'verdana, Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; ">
+				выделение </span>
+				</font></span>
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; color: rgb(0, 0, 0); font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)"><font color="#000080">зоны комментариев</font></span></font></p></td>
+			</tr>
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">10</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#CC0000" size="3" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">
+				[!trs], [/!trs]</span></font></p></td>
+				<td width="74%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<span>
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; background-color:rgba(0, 0, 0, 0)">
+				исключить 
+				из </span></font></span>
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0)"><font color="#000080">индексирования внутри зоны</font></span></font></p></td>
+			</tr>
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">11</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#CC0000" size="3" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">
+				[s],[/s]</span></font></p></td>
+				<td width="74%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				выделение 
+				зоны мультимедиа (используется для </span>
+				<span style="border-collapse: collapse; color: rgb(0, 0, 0); font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				<font color="#000080">вставки картинок или звуковых файлов</font></span><span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">)</span></font></p></td>
+			</tr>
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">12</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#CC0000" size="3" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">
+				[url],[/url]</span></font></p></td>
+				<td width="74%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				ссылка 
+				на web-страницу</span></font></p></td>
+			</tr>
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">13</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#CC0000" size="3" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">
+				[p], [/p]</span></font></p></td>
+				<td width="74%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				выделение </span>
+				<span style="border-collapse: collapse; color: rgb(0, 0, 0); font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				<font color="#000080">помет</font></span><span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)"> 
+				(при нажатии на помету появляется разъясняющий текст)</span></font></p></td>
+			</tr>
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">14</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#CC0000" size="3" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">
+				['],[/']</span></font></p></td>
+				<td width="74%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				выделение 
+				ударной гласной в слове текста карточки. </span></font></p>
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				<span lang="ru">м</span>ож<span lang="ru">но</span> изменить 
+				цвет ударных гласных на закладке Вид карточки (меню Сервис&gt;Настройки…)</span></font></p></td>
+			</tr>
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">15</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#CC0000" size="3" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">
+				[lang][/lang]</span></font></p></td>
+				<td width="74%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				язык 
+				слова или словосочетания; указывается для слов внутри </span>
+				<span style="border-collapse: collapse; color: rgb(0, 0, 0); font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				<font color="#000080">карточки</font></span><span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">, 
+				язык которых отличается от </span>
+				<span style="border-collapse: collapse; color: rgb(0, 0, 0); font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				<font color="#000080">языка перевода</font></span><span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)"> 
+				(в этом случае для слов будет доступен полнотекстовый поиск, 
+				перевод из карточки, показ грамматических форм и т.д.)
+				<span lang="ru">Н</span>апример<span lang="ru">:</span> [lang 
+				name="Russian"].</span></font></p></td>
+			</tr>
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">16</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#CC0000" size="3" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">
+				[ref][/ref]</span></font></p></td>
+				<td width="74%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				ссылка на карточку в том же словаре, к которому относится 
+				карточка, содержащая эту ссылку (эквивалентна заключению 
+				заголовка карточки, на которую ставится ссылка, в двойные 
+				угловые скобки - &lt;&lt;&gt;&gt;</span></font></p></td>
+			</tr>
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">17</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+		<span style="border-collapse: collapse; font-family: Verdana; text-align: -webkit-center; font-size:11pt; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)">
+				<font color="#CC0000" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				[sub][/sub]</span></font></span></p></td>
+				<td width="74%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				нижний 
+				индекс</span></font></p></td>
+			</tr>
+			<tr>
+				<td width="7%" align="center">
+				<font color="#008000">18</font></td>
+				<td width="18%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+		<span style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; color: rgb(0, 0, 0); font-family: 'Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; ">
+				<font color="#CC0000" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				[sup][/sup]</span></font></span></p></td>
+				<td width="74%">
+				<p align="left" style="line-height: 150%; margin: 7px 9px">
+				<font color="#000080" face="verdana,Verdana" style="font-size: 11pt">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+				верхний</span><span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)"> 
+				индекс</span></font></p></td>
+			</tr>
+		<tr>
+				<td colspan="3">
+
+<font face="verdana,Verdana" size="3">
+				<blockquote>
+					<p align="left" style="line-height: 150%; margin: 7px 9px">
+					&nbsp;</p>
+					<p align="left" style="line-height: 150%; margin: 7px 9px">
+					<span>
+					<span style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; font-family: 'Verdana'; font-style: normal; font-variant: normal; font-weight: 700; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt">
+					<font color="#CC0000">Замечание</font></span><span style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; color: rgb(0, 0, 0); font-family: 'Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; "><font color="#000080">: при использовании 
+					команд [ref][/ref] необходимо убедиться, что карточка, на 
+					которую указывает ссылка, действительно существует, 
+					поскольку при компиляции словаря проверка наличия 
+					соответствующей карточки не осуществляется.</font></span></span></p>
+				</blockquote>
+				<blockquote>
+					<p align="left" style="line-height: 150%; margin: 7px 9px">
+					<span>
+					<span style="border-collapse: collapse; font-family: Verdana; text-align: -webkit-center; font-size:11pt; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)">
+					<font color="#000080">&nbsp;</font></span><font color="#CC0000"><span style="border-collapse: collapse; font-family: Verdana; text-align: -webkit-center; font-size:11pt; font-style:normal; font-variant:normal; font-weight:700; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; background-color:rgba(0, 0, 0, 0)"><span lang="en-us">Sic</span>!</span></font><font color="#000080"><span style="border-collapse: collapse; font-family: Verdana; text-align: -webkit-center; font-size:11pt; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)">
+					</span>
+					<span style="border-collapse: collapse; font-family: Verdana; text-align: -webkit-center; font-size:11pt; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; background-color:rgba(0, 0, 0, 0)">
+					Вложение зон 
+					индексации и команд форматирования текста одного типа 
+					недопустимо по правилам языка DSL&nbsp;
+					.</span></font></span></p>
+				</blockquote>
+	
+
+		</font>
+				</td>
+			</tr>
+		</tbody></table>
+		<font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt">
+		<p style="line-height: 24px; margin-top: 7px; margin-right: 9px; margin-bottom: 7px; margin-left: 9px; ">
+		&nbsp;</p>
+		</font>
+		<font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt">
+		<p style="line-height: 150%; margin: 7px 9px" align="left">&nbsp;</p>
+		<p style="line-height: 150%; margin: 7px 9px" align="left">&nbsp;</p>
+		</font>
+
+		<font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt">
+		<p class="MsoBodyTextIndent" style="text-align: center; line-height: 150%; margin: 7px 9px">&nbsp;</p>
+		</font>
+	
+
+		</font>
+		<p class="MsoBodyTextIndent" style="text-align: center; line-height: 22px; margin-top: 7px; margin-right: 9px; margin-bottom: 7px; margin-left: 9px; ">
+
+		<font face="verdana,Verdana" size="3">
+		<span class="Apple-style-span">
+		<font size="5" face="Verdana" color="#CC0000">
+		<span style="text-align: auto; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+		<span style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; ">
+		<font style="border-collapse:separate; text-align:auto; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; background-color:rgba(0, 0, 0, 0)">
+		<span style="text-align: auto; border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">
+		<span lang="ru">Цвет шрифта в</span>&nbsp;
+		DSL</span></font></span><span style="border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgba(0, 0, 0, 0)">-словар</span></span></font></span></font><font face="Verdana" size="5" color="#CC0000"><span class="Apple-style-span"><span style="letter-spacing: normal" lang="ru">е</span></span></font></p><font face="Verdana" size="5" color="#CC0000">
+
+		</font>
+
+<font face="verdana,Verdana" size="3">
+		<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; color: rgb(0, 0, 0); font-family: 'Times New Roman'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium; ">
+		<span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; ">
+		<font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt; ">
+		<p class="MsoBodyTextIndent" style="text-align: center; line-height: 22px; margin-top: 7px; margin-right: 9px; margin-bottom: 7px; margin-left: 9px; ">
+		&nbsp;</p>
+		</font>
+	
+
+		</span>
+	
+		</span>
+	
+
+		</font>
+		<table border="1" width="100%" bgcolor="#FFFFFF" bordercolor="#3399FF" height="69" style="border-collapse: collapse; ">
+			<tbody><tr>
+				<td>
+				<span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; ">
+				<font face="verdana,Verdana">
+				<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; color: rgb(0, 0, 0); font-family: 'Times New Roman'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; ">
+				</span></font><p style="line-height: 24px; margin: 7px 9px" align="left"><font face="verdana,Verdana">
+				<span class="Apple-style-span">
+				<span style="letter-spacing: normal" lang="ru">
+				<font face="Verdana" color="#000080" style="font-size: 11pt">Ц</font></span></span></font><font face="verdana,Verdana" size="3"><span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; color: rgb(0, 0, 0); font-family: 'Times New Roman'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium; "><span style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; color: rgb(0, 0, 0); font-family: 'verdana, Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium"><span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; font-size:11pt; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)"><font face="Verdana" color="#000080"><span style="border-collapse: collapse; text-align: -webkit-center">ветной 
+				текст <span lang="ru">в </span>DSL-<span lang="ru">словаре можно 
+				установить в контейнере тегов </span></span></font></span>
+				</span>
+	
+		</span>
+				<font color="#CC0000" size="3" face="verdana,Verdana">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; background-color: rgba(0, 0, 0, 0)">
+				[c ]<span lang="ru"> ...</span> [/c]</span></font><span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; color: rgb(0, 0, 0); font-family: 'Times New Roman'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium; "><span style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; color: rgb(0, 0, 0); font-family: 'verdana, Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium"><span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; font-size:11pt; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)"><font face="Verdana" color="#000080"><span style="border-collapse: collapse; text-align: -webkit-center">;
+				</span></font></span></span></span></font></p><font face="verdana,Verdana" size="3">
+				<p style="line-height: 24px; margin: 7px 9px" align="left">&nbsp;</p>
+				<p style="line-height: 24px; margin: 7px 9px" align="left">
+				<span style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; color: rgb(0, 0, 0); font-family: 'verdana, Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium">
+				<span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; font-size:11pt; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)">
+				<font face="Verdana" color="#000080">
+				<span style="border-collapse: collapse; text-align: -webkit-center">
+				Если имя цвета не указано, то используется цвет, установленный в 
+				настройках ABBYY Lingvo. </span></font></span></span></p>
+				<p style="line-height: 24px; margin: 7px 9px" align="left">
+				<span style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; color: rgb(0, 0, 0); font-family: 'verdana, Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium">
+				<span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; font-size:11pt; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)">
+				<font face="Verdana" color="#000080">
+				<span style="border-collapse: collapse; text-align: -webkit-center">
+				Имя цвета пишется без кавычек. </span></font></span></span></p>
+				<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; color: rgb(0, 0, 0); font-family: 'Times New Roman'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium; ">
+				<span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; ">
+				<p style="line-height: 24px; margin: 7px 9px" align="left">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; font-size:medium; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)">
+				<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; color: rgb(0, 0, 0); font-family: 'verdana, Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; ">
+				<font face="Verdana" color="#000080">
+				<span style="border-collapse: collapse; text-align: -webkit-center">
+				<span lang="ru">П</span>робелы перед командами и после них 
+				присутствуют только тогда, когда они реально нужны для 
+				отображения. </span></font></span></span></p>
+				<p style="line-height: 24px; margin: 7px 9px" align="left">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; font-size:medium; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)">
+				<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; color: rgb(0, 0, 0); font-family: 'verdana, Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; ">
+				<font face="Verdana" color="#000080">
+				<span style="border-collapse: collapse; text-align: -webkit-center">
+				В результате можно форматировать даже часть слова. </span>
+				</font></span></span></p>
+				<p style="line-height: 24px; margin: 7px 9px" align="left">
+				<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; font-size:medium; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)">
+				<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; color: rgb(0, 0, 0); font-family: 'verdana, Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; ">
+				<font face="Verdana" color="#000080">
+				<span style="border-collapse: collapse; text-align: -webkit-center">
+				Если пробел стоит и перед командой, и после нее, то в 
+				окончательном отображении будет стоять только один пробел.</span></font></span></span></p>
+	
+
+		</span>
+	
+		</span>
+	
+
+				<p style="line-height: 24px; margin: 7px 9px" align="left">&nbsp;</p>
+				<div align="center">
+					<table border="1" width="93%" bgcolor="#FDF7E8" style="border-collapse: collapse" bordercolor="#EA5E00" height="183">
+						<tbody><tr>
+							<td>
+							<p style="line-height: 150%; margin: 9px">
+							<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; font-size:medium; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)">
+							<font face="verdana,Verdana" size="3">
+							<span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; ">
+							<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; color: rgb(0, 0, 0); font-family: 'Times New Roman'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium; ">
+							<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; color: rgb(0, 0, 0); font-family: 'verdana, Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; ">
+							<font face="Verdana" color="#000080">
+							<span lang="ru" style="border-collapse: collapse; text-align: -webkit-center">
+							Пример: </span></font></span>
+	
+		</span>
+	
+
+		</span>
+	
+
+		</font></span></p>
+							<p style="line-height: 150%; margin: 9px">
+							<font face="verdana,Verdana" size="3">
+							<span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; ">
+							<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; color: rgb(0, 0, 0); font-family: 'Times New Roman'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium; ">
+							<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; font-size:medium; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)">
+							<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; color: rgb(0, 0, 0); font-family: 'verdana, Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; ">
+							<font face="Verdana">
+							<span style="border-collapse: collapse; text-align: -webkit-center">
+							excellent dictionary<br>
+							&nbsp;&nbsp;&nbsp; [u][i]<span lang="ru">превосходный</span>[/i] 
+							[b]<span lang="ru">словарь</span>[c red]а[/c][/b][/u]</span></font></span></span></span></span></font></p>
+	
+							<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; color: rgb(0, 0, 0); font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; ">
+							<span class="Apple-style-span" style="border-collapse: collapse; text-align: -webkit-center">
+							<font face="Verdana" color="#000080">
+							</font><p style="line-height: 150%; margin: 9px"><font face="Verdana" color="#000080">
+							<span lang="ru">Т</span></font><font face="verdana,Verdana" size="3"><span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; color: rgb(0, 0, 0); font-family: 'Times New Roman'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium; "><span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; "><span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; font-size:medium; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)"><span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; "><span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; color: rgb(0, 0, 0); font-family: 'Times New Roman'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium; "><span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; color: rgb(0, 0, 0); font-family: 'verdana, Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; "><font face="Verdana" color="#000080"><span style="border-collapse: collapse; text-align: -webkit-center">екст 
+							«<span lang="ru">превосходный</span>» будет выделен 
+							курсивом, текст «<span lang="ru">словарь</span>»&nbsp;— 
+							полужирным, <span lang="ru">ударная буква </span>«<span lang="ru">а</span>»<span lang="ru"> 
+							в слове словарь будет выделена красным, </span>а вся 
+							карточка («<span lang="ru">превосходный словарь</span>») 
+							будет подчеркнута.</span></font></span></span></span></span></span></span></font></p>
+							<font face="verdana,Verdana" size="3">
+							<span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; ">
+							<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; font-family: 'Times New Roman'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium">
+							<p style="line-height: 24px; margin: 7px 9px" align="left">
+	
+		<span style="border-collapse: collapse; text-align: -webkit-center">
+							<span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; font-size:medium; background-color:rgba(0, 0, 0, 0)">
+							<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; font-family: 'verdana, Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; ">
+							<font face="Verdana" color="#CC0000">
+							<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; font-style: normal; font-variant: normal; font-weight: 700; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; ">
+							Sic!</span></font></span></span><span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; color: rgb(0, 0, 0); font-family: 'Times New Roman'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium; "><span style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; font-size:medium; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)"><span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; color: rgb(0, 0, 0); font-family: 'verdana, Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: 11pt; "><font face="Verdana" color="#000080"> 
+							Границы способов форматирования не могут 
+							пересекаться. Если какая-либо команда была включена 
+							раньше другой, она должна быть выключена позже.</font></span></span></span></span><span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; color: rgb(0, 0, 0); font-family: 'Times New Roman'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium; "><span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; "></span></span></p></span></span></font></span></span></td>
+						</tr>
+					</tbody></table>
+				</div>
+				<p style="line-height: 24px; margin: 7px 9px" align="left">&nbsp;</p>
+				<p style="line-height: 24px; margin: 7px 9px" align="left">
+				<span style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; color: rgb(0, 0, 0); font-family: 'verdana, Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium">
+				<span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; font-size:11pt; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)">
+				<font face="Verdana" color="#000080">
+				<span style="border-collapse: collapse; text-align: -webkit-center">
+				<span lang="ru">В</span>озможные цвета: </span></font></span>
+				</span></p>
+				<p style="line-height: 24px; margin: 7px 9px" align="left">
+				<span style="background-color: rgba(0, 0, 0, 0); border-collapse: collapse; color: rgb(0, 0, 0); font-family: 'verdana, Verdana'; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; font-size: medium">
+				<span class="Apple-style-span" style="border-collapse: collapse; font-family: verdana, Verdana; text-align: -webkit-center; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; font-size:11pt; color:rgb(0, 0, 0); background-color:rgba(0, 0, 0, 0)">
+				<font face="Verdana" color="#000080">
+				<span style="border-collapse: collapse; text-align: -webkit-center">
+				Aliceblue, antiquewhite, aqua, aquamarine, azure, beige, bisque, 
+				blanchedalmond, blue, blueviolet, brown, burlywood, cadetblue, 
+				chartreuse, chocolate, coral, cornsilk, crimson, cyan, darkblue, 
+				darkcyan, darkgoldenrod, darkgray, darkgreen, darkkhaki, 
+				darkmagenta, darkolivegreen, darkorange, darkorchid, darkred, 
+				darksalmon, darkseagreen, darkslateblue, darkslategray, 
+				darkturquoise, darkviolet, deeppink, deepskyblue, dimgray, 
+				dodgerblue, firebrick, floralwhite, forestgreen, fuchsia, 
+				gaInsboro, ghostwhite, gold, goldenrod, gray, green, greenyellow, 
+				honeydew, hotpink, indianred, indigo, ivory, khaki, lavender, 
+				lavenderblush, lawngreen, lemonchiffon, lightblue, lightcoral, 
+				lightcyan, lightgoldenrodyellow, lightgreen, lightpink, 
+				lightsalmon, lightseagreen, lightskyblue, lightslategray, 
+				lightsteelblue, lightyellow, lime, limegreen, linen, magenta, 
+				maroon, mediumaquamarine, mediumblue, mediumorchid, mediumpurple, 
+				mediumseagreen, mediumslateblue, mediumspringgreen, 
+				mediumturquoise, mediumvioletred, midnightblue, mintcream, 
+				mistyrose, moccasin, navajowhite, navy, oldlace, olive, 
+				olivedrab, orange, orangered, orchid, palegoldenrod, palegreen, 
+				paleturquoise, palevioletred, papayawhip, peachpuff, peru, pink, 
+				plum, powderblue, purple, red, rosybrown, royalblue, saddlebrown, 
+				salmon, sandybrown, seagreen, seashell, sienna, silver, skyblue, 
+				slateblue, slategray, snow, springgreen, steelblue, tan, teal, 
+				thistle, tomato, turquoise, violet, wheat, white, whitesmoke, 
+				yellow, yellowgreen.</span></font></span></span></p></font></span></td>
+			</tr>
+		</tbody></table>
+	
+
+		<font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt">
+		<p class="MsoBodyTextIndent" style="text-align: center; line-height: 150%; margin: 7px 9px">&nbsp;</p>
+		<p class="MsoBodyTextIndent" style="text-align: center; line-height: 150%; margin: 7px 9px">&nbsp;</p>
+		<p class="MsoBodyTextIndent" style="text-align: center; line-height: 150%; margin: 7px 9px">&nbsp;</p>
+		<p class="MsoBodyTextIndent" style="text-align: center; line-height: 150%; margin: 7px 9px">&nbsp;</p>
+		</font>
+		<span class="Apple-style-span" style="border-collapse: collapse; text-align: -webkit-center">
+		<span class="Apple-style-span" style="background-color: rgba(0, 0, 0, 0); border-collapse: separate; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; ">
+
+		<font face="verdana,Verdana" size="3">
+		<font face="verdana,Verdana" size="3">
+		<p style="line-height: 150%; margin: 7px 9px; text-align:center" class="MsoBodyTextIndent">
+		<font face="Verdana" size="5" color="#CC0000" style="border-collapse:collapse; font-style:normal; font-variant:normal; font-weight:normal; letter-spacing:normal; line-height:normal; orphans:2; text-align:-webkit-center; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-border-horizontal-spacing:0px; -webkit-border-vertical-spacing:0px; -webkit-text-decorations-in-effect:none; -webkit-text-size-adjust:auto; -webkit-text-stroke-width:0px; background-color:rgba(0, 0, 0, 0)">
+		Структура карточки DSL-словаря</font><font face="verdana,Verdana" size="3"><font face="Verdana" size="5" color="#CC0000"></font></font></p><font face="verdana,Verdana" size="3"><font face="Verdana" size="5" color="#CC0000">
+
+		</font>
+	
+
+<font face="verdana,Verdana" size="3">
+
+<font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt">
+		<p style="line-height: 150%; margin: 7px 9px">&nbsp;</p>
+      	</font>
+      <table border="1" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#FF6600" width="100%" bgcolor="#FFFFFF">
+        <tbody><tr>
+          <td width="100%">
+	
+
+<ol>
+	<li>
+	<p style="line-height: 150%; margin: 3px 9px" align="left">
+	<span style="font-size: 11pt"><b><font face="Verdana" color="#CC0000">
+	Заглавное слово</font></b><font face="Verdana" size="3" color="#000080">
+	</font></span></p>
+	<p style="line-height: 150%; margin: 3px 9px" align="left">
+	<span style="font-size: 11pt"><font face="Verdana" color="#000080">
+	Пишется с первой (</font><b><font face="Verdana" color="#CC0000">Sic!</font></b><font face="Verdana" color="#000080">) 
+	позиции новой строки. </font></span></p>
+	<p style="line-height: 150%; margin: 3px 9px" align="left">
+	
+
+<font face="verdana,Verdana" size="3">
+
+	<span style="font-size: 11pt"><font face="Verdana" color="#000080">В заголовке карточки могут встречаться алфавитные 
+	символы русского, английского, немецкого, французского и других языков, 
+	цифры, пробел, дефис, '," и {}-используется для выделения в заголовке несортируемой части.
+	<br>
+&nbsp;</font></span></font></p>
+	</li><li>
+	<p style="line-height: 150%; margin: 3px 9px" align="left">
+	<font face="Verdana" size="3" color="#CC0000">
+	<span style="font-size: 11pt; font-weight: 700">Тело карточки </span></font>
+	</p>
+	<p style="line-height: 150%; margin: 3px 9px" align="left">
+	<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">Тело карточки записывается со следующей строки после заголовка.</span></font></p>
+	<p style="line-height: 150%; margin: 3px 9px" align="left">
+	<font face="Verdana" size="3" color="#800080">
+	<span style="font-size: 11pt; font-weight:700">Каждая строка&nbsp; в не<span lang="ru">й</span> должна отступать от первой позиции хотя бы на один 
+	пробел<span lang="ru">!</span></span></font></p>
+	<p style="line-height: 150%; margin: 3px 9px" align="left">
+	<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">Тело 
+	карточки простирается до заголовка следующей карточки (признаком его 
+	является символ в первой позиции, отличный от пробела или табуляции) или до 
+	конца файла. </span></font></p>
+	<p style="line-height: 150%; margin: 3px 9px" align="left">
+	<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">В карточке могут выделяться следующие зоны: 
+	</span></font>
+	</p><ul>
+		<li>
+		<p style="line-height: 150%; margin: 3px 9px" align="left">
+		<font face="Verdana" size="3" color="#000080">
+		<span style="font-size: 11pt">пометы (по желанию); </span></font></p></li>
+		<li>
+		<p style="line-height: 150%; margin: 3px 9px" align="left">
+		<font face="Verdana" size="3" color="#000080">
+		<span style="font-size: 11pt">зона перевода; </span></font></p></li>
+		<li>
+		<p style="line-height: 150%; margin: 3px 9px" align="left">
+		<font face="Verdana" size="3" color="#000080">
+		<span style="font-size: 11pt">зона комментариев (по желанию); </span>
+		</font></p></li>
+		<li>
+		<p style="line-height: 150%; margin: 3px 9px" align="left">
+		<font face="Verdana" size="3" color="#000080">
+		<span style="font-size: 11pt">зона примеров (по желанию); </span></font>
+		</p></li>
+		<li>
+		<p style="line-height: 150%; margin: 3px 9px" align="left">
+		<font face="Verdana" size="3" color="#000080">
+		<span style="font-size: 11pt">картинки, звук (по желанию). </span>
+		</font></p></li>
+		<li>
+		<p style="line-height: 150%; margin: 3px 9px" align="left">
+		<font face="Verdana" size="3" color="#000080">
+		<span style="font-size: 11pt">ссылки на web-страницы (по желанию). 
+		</span></font></p></li>
+	</ul>
+	<blockquote>
+		<p style="line-height: 150%; margin: 3px 9px" align="left">
+		<font face="Verdana" size="3" color="#000080">
+		<span style="font-size: 11pt">Замечание: Порядок, в котором расположены 
+		зоны, необязателен: пометы, картинки, URL-ссылки не имеют строго 
+		фиксированного места в теле карточки.</span></font></p>
+	</blockquote></li>
+</ol>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">Если 
+тело карточки слишком длинное, можно уменьшить количество информации, 
+одновременно отображаемой на экране:</span></font></p>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">часть карточки (например, 
+словосочетания с заглавным словом) помечается как вторичное отображение и 
+показывается, только если пользователь этого потребует. </span>
+</font></p>
+
+<font face="Verdana" size="3" style="font-size: 11pt" color="#000080">
+
+</font><p style="line-height: 150%; margin: 3px 9px" align="left"><font face="Verdana" size="3" style="font-size: 11pt" color="#000080">
+<span lang="ru">В</span>
+
+		</font>
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">качестве вторичного 
+отображения может быть задан любой фрагмент карточки (кроме заголовка);</span></font></p>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="verdana,Verdana" size="3">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">Количество таких фрагментов также может быть любым. В карточке ABBYY Lingvo они 
+могут показываться или не показываться вместе. Оболочка ABBYY 
+Lingvo при показе вторичного отображения использует шрифт другого цвета. </span>
+</font></font></p><font face="verdana,Verdana" size="3">
+<p style="line-height: 150%; margin: 3px 9px; " align="left">
+
+&nbsp;</p>
+			<font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt">
+			<span class="style2">
+				</span></font></font></td>
+        </tr>
+      </tbody></table>
+
+		<font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt">
+		<p style="line-height: 150%; margin: 7px 9px">&nbsp;</p>
+		<p style="line-height: 150%; margin: 7px 9px">&nbsp;</p>
+		<p style="line-height: 150%; margin: 7px 9px">&nbsp;</p>
+		<p style="line-height: 150%; margin: 7px 9px">&nbsp;</p>
+		</font><p style="line-height: 150%; margin: 7px 9px; text-align:center" class="MsoBodyTextIndent"><font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt">
+		<span lang="ru"><font face="Verdana" size="5" color="#CC0000">
+		Мультимедийные вставки</font></span></font></p>
+
+<font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt">
+		<p style="line-height: 150%; margin: 7px 9px">&nbsp;</p>
+      	</font>
+      <table border="1" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#FF6600" width="100%" bgcolor="#FFFFFF">
+        <tbody><tr>
+          <td width="100%">
+<font face="verdana,Verdana" size="3">
+			</font>
+	
+
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">
+<span lang="ru">З</span>вуковой файл или файл, содержащий изображение, должен 
+быть размещен либо в папке ABBYY Lingvo, либо в папке словаря. При изображении 
+карточки в ABBYY Lingvo на месте данной записи будет находиться значок. При 
+нажатии на этот значок будет запущен звуковой файл или&nbsp;в отдельном окне 
+откроется картинка.</span></font></p>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">
+Чтобы вставить картинку в текст карточки:</span></font></p>
+<ul>
+	<li>
+	<p style="line-height: 150%; margin: 3px 9px" align="left">
+	<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">
+	В dsl-тексте карточки укажите имя файла с изображением внутри зоны 
+	мультимедиа [s]. </span></font></p></li>
+</ul>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">
+Например: [s]mypicture.bmp[/s].</span></font></p>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">
+Допустимые форматы картинок:</span></font></p>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">BMP, 
+Bitmaps (*.bmp),</span></font></p>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">PCX 
+(*.pcx)</span></font></p>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">DCX 
+(*.dcx)</span></font></p>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">JPEG 
+(*.jpg)</span></font></p>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">TIFF 
+(*.tif)</span></font></p>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">
+Чтобы вставить звук в карточку:</span></font></p>
+<ul>
+	<li>
+	<p style="line-height: 150%; margin: 3px 9px" align="left">
+	<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">
+	В dsl-тексте карточки укажите имя звукового файла внутри зоны мультимедиа 
+	[s]. </span></font></p></li>
+</ul>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">
+Например: [s]mysound.wav[/s].</span></font></p>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">
+Допустимый формат звуковых файлов:</span></font></p>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">Wave 
+Sound (*.wav)</span></font></p>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">
+Чтобы вставить в карточку видео:</span></font></p>
+<ul>
+	<li>
+	<p style="line-height: 150%; margin: 3px 9px" align="left">
+	<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">
+	В dsl-тексте карточки укажите имя файла с изображением внутри зоны 
+	мультимедиа [s]. </span></font></p></li>
+</ul>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">
+Например: [s]movie.avi[/s].</span></font></p>
+<p style="line-height: 150%; margin: 3px 9px" align="left">
+<font face="Verdana" size="3" color="#000080"><span style="font-size: 11pt">Этот 
+файл должен располагаться в папке словаря или в папке ABBYY Lingvo.</span></font></p>
+<font face="verdana,Verdana" size="3">
+<p style="line-height: 150%; margin: 3px 9px; " align="left">
+
+&nbsp;</p>
+			<font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt">
+			<span class="style2">
+				</span></font></font></td>
+        </tr>
+      </tbody></table>
+
+<font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt">
+		<p style="line-height: 150%; margin: 7px 9px">&nbsp;</p>
+		<p style="line-height: 150%; margin: 7px 9px">&nbsp;</p>
+
+		</font>
+
+		<p style="line-height: 150%; text-align: center; margin: 7px 9px" class="MsoBodyTextIndent">&nbsp;</p>
+		<p style="line-height: 150%; text-align: center; margin: 7px 9px" class="MsoBodyTextIndent">&nbsp;</p>
+	
+
+		</font>
+	
+
+
+		<p style="line-height: 150%; text-align: center; margin: 7px 9px" class="MsoBodyTextIndent">&nbsp;</p>
+
+		<p style="line-height: 150%; margin: 7px 9px">
+		&nbsp;</p>
+		<font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt">
+
+		<font face="verdana,Verdana" size="3" color="#EA5E00" style="font-size: 11pt">
+      	
+		<div align="right">
+			<p style="line-height: 150%; margin: 7px 9px">
+			</p></div>
+		</font></font></font></font></font></span></span></font></div><font size="3" color="#008000" style="font-size: 11pt"><font face="Verdana" size="3"><font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt"><font face="verdana,Verdana" size="3"><font face="verdana,Verdana" size="3" color="#008000" style="font-size: 11pt"><font face="verdana,Verdana" size="3" color="#EA5E00" style="font-size: 11pt">
+	
+		</font>
+	
+	</font></font></font></font></font></div></center></td></tr></tbody></table>
+	<p class="MsoNormal" style="margin: 7px 9px; ; line-height:150%" align="right">&nbsp;</p>
+	
+	</center></div>
+	
+
+		</font>
+	
+
+</body>
+</html>
